@@ -8,18 +8,44 @@ The judge requires spatial unity as Evans's program checks it, which is weaker t
 
 On the stream track a step is scored only when the rows given so far determine the next row (ring order known, all 256 elementary rules admitted). The other steps are neither solved nor failed: their columns say whether the solver gave one of the rows that can follow, gave no theory, or gave something else.
 
-No run on benchmark version 2 yet.
+<!-- status: tools/scoreboard_status.py -->
+## Status of the baseline
 
-## Earlier benchmark versions
+Benchmark version 2, development seeds. The quick size has been run on all four tracks. The full size has not been run yet. Added by `tools/scoreboard_status.py`.
 
-Scores produced with an earlier version of the benchmark or of the judge. They are not comparable with the tables above.
+<!-- end of status -->
 
-| Run | Track | Version | Solved | Wrong prediction | Invalid theory | Timeout | Memory | No theory | CPU s | Commit |
-|---|---|---|---|---|---|---|---|---|---|---|
-| baseline | fidelity/quick | 1 | 29 of 40 | 1 | 0 | 10 | 0 | 0 | 683 | `3d272675c1af` |
-| baseline | scale/quick | 1 | 5 of 12 | 0 | 0 | 7 | 0 | 0 | 311 | `3d272675c1af` |
-| baseline | stream/quick | 1 | 16 of 26 | 8 | 0 | 2 | 0 | 0 | 444 | `3d272675c1af` |
-| baseline | reuse/quick | 1 | 20 of 30 | 0 | 0 | 10 | 0 | 0 | 452 | `3d272675c1af` |
+## fidelity/quick
+
+40 tasks, 20 CPU seconds and 4096 MiB per task, development seeds. Borderline: `fidelity/eca/predict_17_b5_t14`, `fidelity/eca/predict_187_b5_t14`, `fidelity/occlusion/input_occlusion_w4` (see the last section).
+
+| Run | Solved | Solved, Def. 12 as written | Wrong prediction | Invalid theory | Timeout | Memory | No theory | Valid, no cycle seen | CPU s | Peak memory MiB | Commit | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | 29 of 40 | 1 of 29 | 2 | 0 | 9 | 0 | 0 | 0 | 683 | 2720 | `e0afd177e543` | borderline: predict_17_b5_t14 wrong prediction, predict_187_b5_t14 solved, input_occlusion_w4 wrong prediction |
+
+## scale/quick
+
+12 tasks, 30 CPU seconds and 4096 MiB per task, development seeds. Borderline: `scale/rung04-791708` (see the last section).
+
+| Run | Solved | Solved, Def. 12 as written | Wrong prediction | Invalid theory | Timeout | Memory | No theory | Valid, no cycle seen | CPU s | Peak memory MiB | Highest rung fully solved | Commit | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | 5 of 12 | 4 of 5 | 0 | 0 | 7 | 0 | 0 | 0 | 311 | 2176 | 1 | `e0afd177e543` | borderline: rung04-791708 solved |
+
+## stream/quick
+
+28 tasks, 20 CPU seconds and 4096 MiB per task, development seeds. 26 steps are scored; on the other 2 the next row is not determined.
+
+| Run | Solved | Solved, Def. 12 as written | Wrong prediction | Invalid theory | Timeout | Memory | No theory | Not determined: a row that can follow | Not determined: no theory | Not determined: other | Valid, no cycle seen | CPU s | Peak memory MiB | Commit | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | 16 of 26 | 15 of 16 | 8 | 0 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 441 | 152 | `e0afd177e543` |  |
+
+## reuse/quick
+
+30 tasks, 20 CPU seconds and 4096 MiB per task, development seeds.
+
+| Run | Targets solved | Sources solved | Solved, Def. 12 as written | Wrong prediction | Invalid theory | Timeout | Memory | No theory | Valid, no cycle seen | CPU s | Peak memory MiB | Commit | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | 12 of 18 | 8 of 12 | 20 of 20 | 0 | 0 | 10 | 0 | 0 | 0 | 449 | 142 | `e0afd177e543` |  |
 
 ## Borderline tasks
 
@@ -30,4 +56,5 @@ A task is borderline when two runs of the same solver gave it different outcomes
 | fidelity/quick | `fidelity/occlusion/input_occlusion_w4` | solved, wrong prediction | baseline, three runs at commit 63efc5ae0b05 against an independent re-run from a clean clone of commit bdaf1480b589 |
 | scale/quick | `scale/rung04-791708` | solved, timeout | baseline, three runs at commit 63efc5ae0b05 against an independent re-run from a clean clone of commit bdaf1480b589 |
 | fidelity/quick | `fidelity/eca/predict_187_b5_t14` | solved, timeout | baseline, three runs at commit 63efc5ae0b05 against the run at commit 3d272675c1af (same task and budget) |
+| fidelity/quick | `fidelity/eca/predict_17_b5_t14` | timeout, wrong prediction | baseline, the run on benchmark version 1 (commit 3d272675c1af) against the run on version 2 (commit e0afd177e543), same task and budget |
 | stream/quick | `stream/world-abda28/k09` (no longer in the benchmark) | solved, timeout | baseline, three runs at commit 63efc5ae0b05 against an independent re-run from a clean clone of commit bdaf1480b589; the stream worlds have since been replaced |

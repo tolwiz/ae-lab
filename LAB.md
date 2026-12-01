@@ -52,7 +52,7 @@ What a score proves. `score.json` is written by the harness on the machine of wh
 ## 4. Exploring
 
 - One idea per run, in its own git worktree, time-boxed. No approvals, no audits.
-- A run ends with `runs/<id>/score.json` on the quick tracks (written by `judge/harness.py` only), `NOTES.md` (5 lines at most), and one line in `REGISTRY.md`. `make scoreboard` then rebuilds `SCOREBOARD.md`.
+- A run ends with `runs/<id>/score.json` on the quick tracks (written by `judge/harness.py` only), `NOTES.md` (5 lines at most), and one line in `REGISTRY.md`. `make scoreboard` then rebuilds `SCOREBOARD.md` and adds which sizes the baseline has been run on (`tools/scoreboard_status.py`).
 - When an idea dies, take the next card in `ideas/` without asking.
 - Change one thing at a time when comparing.
 - Never touch `bench/` or `judge/`.

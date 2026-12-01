@@ -28,6 +28,15 @@
     "timeout"
    ],
    "seen": "baseline, three runs at commit 63efc5ae0b05 against the run at commit 3d272675c1af (same task and budget)"
+  },
+  {
+   "track": "fidelity/quick",
+   "task": "fidelity/eca/predict_17_b5_t14",
+   "outcomes": [
+    "timeout",
+    "wrong_prediction"
+   ],
+   "seen": "baseline, the run on benchmark version 1 (commit 3d272675c1af) against the run on version 2 (commit e0afd177e543), same task and budget"
   }
  ],
  "retired": [

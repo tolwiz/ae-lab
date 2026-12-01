@@ -21,6 +21,7 @@ baseline: check-frozen judge-selftest baseline-fetch
 	$(NICE) $(PY) judge/harness.py --run baseline --track stream --size quick --solver '$(BASELINE)'
 	$(NICE) $(PY) judge/harness.py --run baseline --track reuse --size quick --solver '$(BASELINE)'
 	$(PY) judge/scoreboard.py
+	$(PY) tools/scoreboard_status.py
 
 # The same on the full size (hours).
 baseline-full: check-frozen judge-selftest baseline-fetch
@@ -29,9 +30,11 @@ baseline-full: check-frozen judge-selftest baseline-fetch
 	$(NICE) $(PY) judge/harness.py --run baseline --track stream --size full --solver '$(BASELINE)'
 	$(NICE) $(PY) judge/harness.py --run baseline --track reuse --size full --solver '$(BASELINE)'
 	$(PY) judge/scoreboard.py
+	$(PY) tools/scoreboard_status.py
 
 scoreboard:
 	$(PY) judge/scoreboard.py
+	$(PY) tools/scoreboard_status.py
 
 # Judge again the theories kept by a run: make rejudge RUN=baseline
 rejudge:

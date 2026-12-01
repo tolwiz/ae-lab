@@ -1,0 +1,301 @@
+{
+ "constraints": [
+  {
+   "xor": [
+    "c_p1",
+    "c_p2",
+    "c_p3",
+    "c_p4",
+    "c_p5",
+    "c_p6"
+   ]
+  },
+  {
+   "xor": [
+    "c_s1",
+    "c_s2"
+   ]
+  },
+  {
+   "exists_unique": "c_loudness"
+  },
+  {
+   "exists_unique": "c_on"
+  }
+ ],
+ "cost": 29,
+ "format": "ae-lab-theory/1",
+ "initial": [
+  [
+   "c_loudness",
+   "obj_sensor_a",
+   "obj_loudness_0"
+  ],
+  [
+   "c_loudness",
+   "obj_sensor_b",
+   "obj_loudness_0"
+  ],
+  [
+   "c_loudness",
+   "obj_sensor_d",
+   "obj_loudness_0"
+  ],
+  [
+   "c_loudness",
+   "obj_sensor_e",
+   "obj_loudness_0"
+  ],
+  [
+   "c_loudness",
+   "obj_sensor_f",
+   "obj_loudness_0"
+  ],
+  [
+   "c_loudness",
+   "obj_sensor_g",
+   "obj_loudness_0"
+  ],
+  [
+   "c_loudness",
+   "obj_sensor_high_c",
+   "obj_loudness_0"
+  ],
+  [
+   "c_on",
+   "obj_finger",
+   "obj_sensor_high_c"
+  ],
+  [
+   "c_p1",
+   "obj_finger"
+  ],
+  [
+   "c_s2",
+   "obj_sensor_c"
+  ]
+ ],
+ "note": "upstream calls its own answer: correct",
+ "objects": {
+  "obj_finger": "t_finger",
+  "obj_sensor_a": "t_sensor",
+  "obj_sensor_b": "t_sensor",
+  "obj_sensor_c": "t_sensor",
+  "obj_sensor_d": "t_sensor",
+  "obj_sensor_e": "t_sensor",
+  "obj_sensor_f": "t_sensor",
+  "obj_sensor_g": "t_sensor",
+  "obj_sensor_high_c": "t_sensor"
+ },
+ "permanent": [],
+ "predicates": {
+  "c_loudness": {
+   "args": [
+    "t_sensor",
+    "t_loudness"
+   ],
+   "kind": "fluent"
+  },
+  "c_on": {
+   "args": [
+    "t_finger",
+    "t_sensor"
+   ],
+   "kind": "fluent"
+  },
+  "c_p1": {
+   "args": [
+    "t_finger"
+   ],
+   "kind": "fluent"
+  },
+  "c_p2": {
+   "args": [
+    "t_finger"
+   ],
+   "kind": "fluent"
+  },
+  "c_p3": {
+   "args": [
+    "t_finger"
+   ],
+   "kind": "fluent"
+  },
+  "c_p4": {
+   "args": [
+    "t_finger"
+   ],
+   "kind": "fluent"
+  },
+  "c_p5": {
+   "args": [
+    "t_finger"
+   ],
+   "kind": "fluent"
+  },
+  "c_p6": {
+   "args": [
+    "t_finger"
+   ],
+   "kind": "fluent"
+  },
+  "c_s1": {
+   "args": [
+    "t_sensor"
+   ],
+   "kind": "fluent"
+  },
+  "c_s2": {
+   "args": [
+    "t_sensor"
+   ],
+   "kind": "fluent"
+  }
+ },
+ "rules": [
+  {
+   "body": [
+    [
+     "p_succ",
+     "var_l",
+     "var_l2"
+    ],
+    [
+     "p_max_loudness",
+     "var_l2"
+    ],
+    [
+     "c_s2",
+     "var_s"
+    ]
+   ],
+   "head": [
+    "c_loudness",
+    "var_s",
+    "var_l2"
+   ],
+   "kind": "static",
+   "vars": {
+    "var_l": "t_loudness",
+    "var_l2": "t_loudness",
+    "var_s": "t_sensor"
+   }
+  },
+  {
+   "body": [
+    [
+     "p_r",
+     "var_s",
+     "var_s2"
+    ],
+    [
+     "c_p1",
+     "var_f"
+    ]
+   ],
+   "head": [
+    "c_s1",
+    "var_s2"
+   ],
+   "kind": "static",
+   "vars": {
+    "var_f": "t_finger",
+    "var_s": "t_sensor",
+    "var_s2": "t_sensor"
+   }
+  },
+  {
+   "body": [
+    [
+     "p_succ",
+     "var_l2",
+     "var_l"
+    ],
+    [
+     "c_loudness",
+     "var_s",
+     "var_l"
+    ]
+   ],
+   "head": [
+    "c_loudness",
+    "var_s",
+    "var_l2"
+   ],
+   "kind": "causal",
+   "vars": {
+    "var_l": "t_loudness",
+    "var_l2": "t_loudness",
+    "var_s": "t_sensor"
+   }
+  },
+  {
+   "body": [
+    [
+     "c_p1",
+     "var_f"
+    ]
+   ],
+   "head": [
+    "c_p4",
+    "var_f"
+   ],
+   "kind": "causal",
+   "vars": {
+    "var_f": "t_finger"
+   }
+  },
+  {
+   "body": [
+    [
+     "p_arp",
+     "var_s",
+     "var_s2"
+    ],
+    [
+     "c_s1",
+     "var_s2"
+    ],
+    [
+     "c_s2",
+     "var_s"
+    ]
+   ],
+   "head": [
+    "c_s2",
+    "var_s2"
+   ],
+   "kind": "causal",
+   "vars": {
+    "var_s": "t_sensor",
+    "var_s2": "t_sensor"
+   }
+  },
+  {
+   "body": [
+    [
+     "p_r",
+     "var_s2",
+     "var_s2"
+    ],
+    [
+     "c_s2",
+     "var_s"
+    ]
+   ],
+   "head": [
+    "c_s1",
+    "var_s"
+   ],
+   "kind": "causal",
+   "vars": {
+    "var_s": "t_sensor",
+    "var_s2": "t_sensor"
+   }
+  }
+ ],
+ "types": {
+  "t_finger": "object",
+  "t_sensor": "object"
+ }
+}
