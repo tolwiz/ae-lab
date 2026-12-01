@@ -1,0 +1,91 @@
+{
+ "constraints": [
+  {
+   "xor": [
+    "on",
+    "p"
+   ]
+  },
+  {
+   "xor": [
+    "off",
+    "q"
+   ]
+  },
+  {
+   "exists_unique": "r"
+  }
+ ],
+ "cost": 6,
+ "format": "ae-lab-theory/1",
+ "initial": [
+  [
+   "on",
+   "a"
+  ],
+  [
+   "off",
+   "a"
+  ],
+  [
+   "on",
+   "b"
+  ],
+  [
+   "off",
+   "b"
+  ],
+  [
+   "r",
+   "a",
+   "b"
+  ],
+  [
+   "r",
+   "b",
+   "a"
+  ]
+ ],
+ "objects": {
+  "a": "s",
+  "b": "s"
+ },
+ "permanent": [],
+ "predicates": {
+  "off": {
+   "args": [
+    "s"
+   ],
+   "kind": "fluent"
+  },
+  "on": {
+   "args": [
+    "s"
+   ],
+   "kind": "fluent"
+  },
+  "p": {
+   "args": [
+    "s"
+   ],
+   "kind": "fluent"
+  },
+  "q": {
+   "args": [
+    "s"
+   ],
+   "kind": "fluent"
+  },
+  "r": {
+   "args": [
+    "s",
+    "s"
+   ],
+   "kind": "fluent"
+  }
+ },
+ "rules": [],
+ "types": {
+  "s": "object"
+ }
+}

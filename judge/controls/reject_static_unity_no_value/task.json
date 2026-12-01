@@ -1,0 +1,61 @@
+{
+ "constraints": [
+  {
+   "xor": [
+    "on",
+    "off"
+   ]
+  }
+ ],
+ "format": "ae-lab-task/1",
+ "given": {
+  "1": [
+   [
+    "on",
+    "a"
+   ],
+   [
+    "on",
+    "b"
+   ],
+   [
+    "on",
+    "c"
+   ],
+   [
+    "on",
+    "d"
+   ]
+  ],
+  "2": [
+   [
+    "on",
+    "a"
+   ],
+   [
+    "on",
+    "b"
+   ],
+   [
+    "on",
+    "c"
+   ],
+   [
+    "on",
+    "d"
+   ]
+  ]
+ },
+ "id": "control-four-lamps",
+ "input_predicates": {
+  "off": 1,
+  "on": 1
+ },
+ "objects": [
+  "a",
+  "b",
+  "c",
+  "d"
+ ],
+ "steps": 3
+}

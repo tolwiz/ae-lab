@@ -1,0 +1,17 @@
+case,world,time_steps,masked_percent,split_kind,joined_cost,known_minimum_cost,cheapest_theories_recovered,cheapest_theories_known,joined_theories_checked,joined_theories_rejected,outcome,answers_equal
+01,F2-B seed 0,12,0,disconnected,13,13,1,1,1,0,AGREE,True
+02,F2-B seed 0,12,25,disconnected,13,13,1,1,1,0,AGREE,True
+03,F2-B seed 0,6,0,disconnected,13,13,1,1,1,0,AGREE,True
+04,F2-B seed 0,6,25,disconnected,13,13,1,1,1,0,AGREE,True
+05,F2-B seed 1,12,0,disconnected,12,12,4,4,4,0,AGREE,True
+06,F2-B seed 1,12,25,disconnected,12,12,4,4,4,0,AGREE,True
+07,F2-B seed 1,6,0,disconnected,12,12,4,4,4,0,AGREE,True
+08,F2-B seed 1,6,25,disconnected,12,12,4,4,4,0,AGREE,True
+09,F2-B seed 2,12,0,interface_min_plus_one,13,13,2,6,2,0,AGREE,True
+10,F2-B seed 2,12,25,interface_min_plus_one,13,13,2,6,2,0,AGREE,True
+11,F2-B seed 2,6,0,interface_min_plus_one,13,13,2,6,2,0,AGREE,True
+12,F2-B seed 2,6,25,interface_min_plus_one,13,13,2,6,2,0,AGREE,True
+13,F3-B seed 2,12,0,disconnected,16,16,2,2,2,0,AGREE,True
+14,F3-B seed 2,12,25,disconnected,16,16,2,2,2,0,AGREE,True
+15,F3-B seed 2,6,0,disconnected,16,16,2,2,2,0,AGREE,True
+16,F3-B seed 2,6,25,disconnected,16,16,2,2,2,0,AGREE,True

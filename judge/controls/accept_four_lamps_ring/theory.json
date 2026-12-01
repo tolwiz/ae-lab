@@ -1,0 +1,85 @@
+{
+ "constraints": [
+  {
+   "xor": [
+    "on",
+    "off"
+   ]
+  },
+  {
+   "exists_unique": "succ"
+  }
+ ],
+ "cost": 8,
+ "format": "ae-lab-theory/1",
+ "initial": [
+  [
+   "on",
+   "a"
+  ],
+  [
+   "on",
+   "b"
+  ],
+  [
+   "on",
+   "c"
+  ],
+  [
+   "on",
+   "d"
+  ],
+  [
+   "succ",
+   "a",
+   "b"
+  ],
+  [
+   "succ",
+   "b",
+   "c"
+  ],
+  [
+   "succ",
+   "c",
+   "d"
+  ],
+  [
+   "succ",
+   "d",
+   "a"
+  ]
+ ],
+ "objects": {
+  "a": "s",
+  "b": "s",
+  "c": "s",
+  "d": "s"
+ },
+ "permanent": [],
+ "predicates": {
+  "off": {
+   "args": [
+    "s"
+   ],
+   "kind": "fluent"
+  },
+  "on": {
+   "args": [
+    "s"
+   ],
+   "kind": "fluent"
+  },
+  "succ": {
+   "args": [
+    "s",
+    "s"
+   ],
+   "kind": "fluent"
+  }
+ },
+ "rules": [],
+ "types": {
+  "s": "object"
+ }
+}

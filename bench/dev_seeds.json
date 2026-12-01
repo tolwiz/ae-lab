@@ -1,0 +1,4 @@
+{
+ "quick": {"scale": ["d1"], "stream": ["d1"], "reuse": ["d1"]},
+ "full": {"scale": ["d1"], "stream": ["d1", "d2"], "reuse": ["d1"]}
+}

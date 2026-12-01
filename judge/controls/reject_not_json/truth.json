@@ -1,0 +1,26 @@
+{
+ "format": "ae-lab-truth/1",
+ "held_out": {
+  "1": [
+   [
+    "on",
+    "a"
+   ],
+   [
+    "on",
+    "b"
+   ]
+  ],
+  "10": [
+   [
+    "on",
+    "a"
+   ],
+   [
+    "on",
+    "b"
+   ]
+  ]
+ },
+ "id": "control-example-1"
+}

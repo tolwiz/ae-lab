@@ -1,0 +1,277 @@
+{
+ "seed": 20261130,
+ "selection": [
+  {
+   "candidates": 60,
+   "chosen_solved": 11,
+   "chosen_unsolved": 4,
+   "group": "eca"
+  },
+  {
+   "candidates": 30,
+   "chosen_solved": 3,
+   "chosen_unsolved": 2,
+   "group": "rhythm and music"
+  },
+  {
+   "candidates": 31,
+   "chosen_solved": 10,
+   "chosen_unsolved": 1,
+   "group": "seek whence"
+  },
+  {
+   "candidates": 20,
+   "chosen_solved": 0,
+   "chosen_unsolved": 3,
+   "group": "binding"
+  },
+  {
+   "candidates": 20,
+   "chosen_solved": 4,
+   "chosen_unsolved": 2,
+   "group": "occlusion"
+  }
+ ],
+ "tasks": [
+  {
+   "baseline_solved_at_selection": false,
+   "domain": "binding",
+   "file": "predict_r11_b5.lp",
+   "sha256": "217eecc8538df0bc826a2ed0f16b03ca7f78733133fe49af55bae3b613d41e60"
+  },
+  {
+   "baseline_solved_at_selection": false,
+   "domain": "binding",
+   "file": "predict_r155_b8.lp",
+   "sha256": "e48130c3d2c0b98dad969d85f28343a2cdb8df9509158b79f9512030562316a0"
+  },
+  {
+   "baseline_solved_at_selection": false,
+   "domain": "binding",
+   "file": "predict_r67_b5.lp",
+   "sha256": "442b95811f6670872030167d6ad8ed30b1b66b7f161447a28c75f063a600ed71"
+  },
+  {
+   "baseline_solved_at_selection": true,
+   "domain": "eca",
+   "file": "predict_0_b5_t14.lp",
+   "sha256": "70b68ce97b70b80eb646e8cfe314c9887fe524d75d7d221edcb3d8de92d325d6"
+  },
+  {
+   "baseline_solved_at_selection": false,
+   "domain": "eca",
+   "file": "predict_105_b5_t14.lp",
+   "sha256": "f73a3ade90f67d6dea4f1717d23171e361dfdff3ba10a5b4377986c529b7cecc"
+  },
+  {
+   "baseline_solved_at_selection": true,
+   "domain": "eca",
+   "file": "predict_160_b5_t14.lp",
+   "sha256": "88a6b2fda9196a8002ddcd5afe5e87f866f5104942f1940764c16d9746e014f3"
+  },
+  {
+   "baseline_solved_at_selection": true,
+   "domain": "eca",
+   "file": "predict_164_b5_t14.lp",
+   "sha256": "a22f6dc8e38d5a2e6461cbe4f162d6a7fb28af11b9b15d6be7d2ee5f479d4a87"
+  },
+  {
+   "baseline_solved_at_selection": false,
+   "domain": "eca",
+   "file": "predict_17_b5_t14.lp",
+   "sha256": "c443ff7baafc5c4fa948f0b52ea1768396fd40eb078b577ba1c1dc5501e89a7b"
+  },
+  {
+   "baseline_solved_at_selection": false,
+   "domain": "eca",
+   "file": "predict_187_b5_t14.lp",
+   "sha256": "b7cc3b69dc1eebd6b6ac9710eedac54e998462ceccafa78e864494200658c02f"
+  },
+  {
+   "baseline_solved_at_selection": true,
+   "domain": "eca",
+   "file": "predict_191_b5_t14.lp",
+   "sha256": "f75889a1abcd456f0b1cec8ba1a5cb529fd0b184fe46e5de086e2fed1b202ba3"
+  },
+  {
+   "baseline_solved_at_selection": true,
+   "domain": "eca",
+   "file": "predict_247_b5_t14.lp",
+   "sha256": "773a8e17170847754e5f5ed5c28b60c1dad1485391076ba21656696f9529793c"
+  },
+  {
+   "baseline_solved_at_selection": true,
+   "domain": "eca",
+   "file": "predict_252_b5_t14.lp",
+   "sha256": "1ff1c1b50993526083570337aa3ed6124acaafd672a1eeca95ac54ab77cc2c5a"
+  },
+  {
+   "baseline_solved_at_selection": true,
+   "domain": "eca",
+   "file": "predict_255_b5_t14.lp",
+   "sha256": "6e4a8920ebcfebaf44bfa0caf7cd3375855f7fd5c850c7beadb9f1d5fe95cf62"
+  },
+  {
+   "baseline_solved_at_selection": true,
+   "domain": "eca",
+   "file": "predict_36_b5_t14.lp",
+   "sha256": "5cb28a46399f461d46c68eb4f72b8fa5a9f6f2351897dff56f4d95289ac1d5a2"
+  },
+  {
+   "baseline_solved_at_selection": true,
+   "domain": "eca",
+   "file": "predict_40_b5_t14.lp",
+   "sha256": "253db0d7e4ae372dcb752e55c354a134ea8b21ecd104389a7292238cdf0f3268"
+  },
+  {
+   "baseline_solved_at_selection": true,
+   "domain": "eca",
+   "file": "predict_4_b5_t14.lp",
+   "sha256": "d9c1e61ba4ad2604ddef1292f67fb73a1829af7beb3c4f468119a466f4e10c0c"
+  },
+  {
+   "baseline_solved_at_selection": false,
+   "domain": "eca",
+   "file": "predict_65_b5_t14.lp",
+   "sha256": "4c5e40c02d31cdd101658f833a40e06b541dc22cb2ba563e6534a8a57182363c"
+  },
+  {
+   "baseline_solved_at_selection": true,
+   "domain": "eca",
+   "file": "predict_8_b5_t14.lp",
+   "sha256": "e0d1ace2edb71edd190d91012048c4489c6c9748a91ae73574b2fdeb9d70e719"
+  },
+  {
+   "baseline_solved_at_selection": true,
+   "domain": "music",
+   "file": "predict_Arpeggio.lp",
+   "sha256": "47fc6d84c563266e069c891a647b26bce247999652f85175813d076358eed887"
+  },
+  {
+   "baseline_solved_at_selection": true,
+   "domain": "music",
+   "file": "predict_Scale.lp",
+   "sha256": "16d8b0956e26e764c6687d9f64f798098904ab3e57b647fabce4021b4a9941c7"
+  },
+  {
+   "baseline_solved_at_selection": false,
+   "domain": "occlusion",
+   "file": "input_occlusion_w13.lp",
+   "sha256": "ba29159db958d618b64b2e4d5afb6d49e40dde2e21c5e7e1bbedef14c8393514"
+  },
+  {
+   "baseline_solved_at_selection": true,
+   "domain": "occlusion",
+   "file": "input_occlusion_w2.lp",
+   "sha256": "6843c9b99f56214fee00f363a40250f8539790d82143f223d90a31d40e438e2f"
+  },
+  {
+   "baseline_solved_at_selection": true,
+   "domain": "occlusion",
+   "file": "input_occlusion_w3.lp",
+   "sha256": "5a6028e06df2ac6afae765693081faad56e1d3cde652fc3da9e09c9b152afbc5"
+  },
+  {
+   "baseline_solved_at_selection": false,
+   "domain": "occlusion",
+   "file": "input_occlusion_w4.lp",
+   "sha256": "a870f3ad2de478800aac1d28a71b1e44e0e066b6a727daf38efba9cd0c4d89d7"
+  },
+  {
+   "baseline_solved_at_selection": true,
+   "domain": "occlusion",
+   "file": "input_occlusion_w5.lp",
+   "sha256": "a128d6bf68fb2cae46386809cc58998d929169060a3f322cb18a4107ed9b6f6f"
+  },
+  {
+   "baseline_solved_at_selection": true,
+   "domain": "occlusion",
+   "file": "input_occlusion_w6.lp",
+   "sha256": "22d156e703cc3958ec1f5c3e553791dd600dd7017310a7908a5059fb1c43d06a"
+  },
+  {
+   "baseline_solved_at_selection": false,
+   "domain": "rhythm",
+   "file": "predict_Samba.lp",
+   "sha256": "08f3bf2fa342d7254e45d8c4b68501720da4eaa7d109175d6333d9558f675186"
+  },
+  {
+   "baseline_solved_at_selection": true,
+   "domain": "rhythm",
+   "file": "predict_SingleBeat.lp",
+   "sha256": "15979b29256e5fe833b6f22ede90a9f070cd804b0171577800319247ba66c1fa"
+  },
+  {
+   "baseline_solved_at_selection": false,
+   "domain": "rhythm",
+   "file": "predict_SlowBluesDrumBeat.lp",
+   "sha256": "c86238a8dc4eafdb14d476a80049625b7c1c18f41693f322dc68f71e08b7f73f"
+  },
+  {
+   "baseline_solved_at_selection": true,
+   "domain": "sw",
+   "file": "predict_14.lp",
+   "sha256": "4e0aa3c9ac2b380d8ec626706a01484f2e7892c0f12240101d07131d2aa7bfb5"
+  },
+  {
+   "baseline_solved_at_selection": true,
+   "domain": "sw",
+   "file": "predict_2.lp",
+   "sha256": "3078d707e1467f0d491e2950170c72c23ddf4c04f7c4de3b07ec324b1be71470"
+  },
+  {
+   "baseline_solved_at_selection": true,
+   "domain": "sw",
+   "file": "predict_22.lp",
+   "sha256": "15cad53d4cdc0e9815318b814540f5b7462a23d082efe5fdce6a55c7d2fdbdf4"
+  },
+  {
+   "baseline_solved_at_selection": true,
+   "domain": "sw",
+   "file": "predict_23.lp",
+   "sha256": "db88516d89805d27df9b7fd28427bb23f350311cb5a0514017fd3a15bdb51f3d"
+  },
+  {
+   "baseline_solved_at_selection": true,
+   "domain": "sw",
+   "file": "predict_24.lp",
+   "sha256": "588ab7a4b49f48c78a3174628b5367e6d284e2951cf11a03c7142114331261b1"
+  },
+  {
+   "baseline_solved_at_selection": true,
+   "domain": "sw",
+   "file": "predict_25.lp",
+   "sha256": "db8d9b8ee16a6509fda3968dd612b73eb03cbbee8b074931fa0b5cd54d02877a"
+  },
+  {
+   "baseline_solved_at_selection": true,
+   "domain": "sw",
+   "file": "predict_26.lp",
+   "sha256": "db9c231cd714ba0f98b755d2745f760dfe90650fe990d00f17eac2ef3f70ffa5"
+  },
+  {
+   "baseline_solved_at_selection": false,
+   "domain": "sw",
+   "file": "predict_29.lp",
+   "sha256": "9dbef2a7ba51345d0167ecf522615ab4603d8d173e5bdbb04e58d8c18d952ed5"
+  },
+  {
+   "baseline_solved_at_selection": true,
+   "domain": "sw",
+   "file": "predict_2_ambiguous.lp",
+   "sha256": "22068eafe31c538a054594fef8486a3d061a09f2e82161d0b6a7f3b34ef01249"
+  },
+  {
+   "baseline_solved_at_selection": true,
+   "domain": "sw",
+   "file": "predict_7.lp",
+   "sha256": "fe1a7a3c5755878d70186efc9715eb4260bef07fa2108878b85ecc4e5c2a071f"
+  },
+  {
+   "baseline_solved_at_selection": true,
+   "domain": "sw",
+   "file": "predict_9.lp",
+   "sha256": "98e58a93cc5c51ed83e8ed00b1b8cb3efe9543f183b91e02e555500ed969b399"
+  }
+ ]
+}

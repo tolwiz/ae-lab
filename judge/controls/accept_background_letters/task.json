@@ -1,0 +1,92 @@
+{
+ "background": {
+  "constants": {
+   "la": "letter",
+   "lb": "letter",
+   "lc": "letter",
+   "ld": "letter",
+   "le": "letter",
+   "lf": "letter"
+  },
+  "facts": [
+   [
+    "succ",
+    "la",
+    "lb"
+   ],
+   [
+    "succ",
+    "lb",
+    "lc"
+   ],
+   [
+    "succ",
+    "lc",
+    "ld"
+   ],
+   [
+    "succ",
+    "ld",
+    "le"
+   ],
+   [
+    "succ",
+    "le",
+    "lf"
+   ]
+  ],
+  "predicates": {
+   "succ": [
+    "letter",
+    "letter"
+   ]
+  },
+  "types": [
+   "letter"
+  ]
+ },
+ "constraints": [
+  {
+   "exists_unique": "shows"
+  }
+ ],
+ "format": "ae-lab-task/1",
+ "given": {
+  "1": [
+   [
+    "shows",
+    "x",
+    "la"
+   ]
+  ],
+  "2": [
+   [
+    "shows",
+    "x",
+    "lb"
+   ]
+  ],
+  "3": [
+   [
+    "shows",
+    "x",
+    "lc"
+   ]
+  ],
+  "4": [
+   [
+    "shows",
+    "x",
+    "ld"
+   ]
+  ]
+ },
+ "id": "control-letters",
+ "input_predicates": {
+  "shows": 2
+ },
+ "objects": [
+  "x"
+ ],
+ "steps": 5
+}

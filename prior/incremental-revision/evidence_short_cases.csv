@@ -1,0 +1,25 @@
+case,kind,objects,time_steps,resets,paired_answers,identical_and_certified,uncertified_on_both_sides,disagreements,transitions_losing_every_cheapest_theory,updates_incremental,updates_full_rebuild,updates_refused,cpu_s_updating,cpu_s_rebuilding
+01,generated,4,4,1,108,108,0,0,1,10,0,0,89.128,88.072
+02,generated,4,4,1,108,108,0,0,1,10,0,0,79.534,79.915
+03,generated,4,8,1,180,180,0,0,2,18,0,0,12.314,12.505
+04,generated,4,8,1,180,180,0,0,1,18,0,0,84.979,85.941
+05,generated,8,4,1,108,108,0,0,1,10,0,0,53.746,53.801
+06,generated,8,4,1,108,108,0,0,1,10,0,0,19.316,19.682
+07,generated,8,8,1,180,180,0,0,1,18,0,0,41.803,42.003
+08,generated,8,8,1,180,180,0,0,2,18,0,0,146.593,147.284
+09,generated,4,4,1,108,108,0,0,2,10,0,0,8.935,9.049
+10,generated,4,4,1,108,108,0,0,1,10,0,0,9.777,9.630
+11,generated,4,8,1,180,180,0,0,1,18,0,0,6.919,6.939
+12,generated,4,8,1,180,180,0,0,2,18,0,0,48.073,47.775
+13,generated,8,4,1,108,108,0,0,2,10,0,0,79.112,78.506
+14,generated,8,4,1,108,108,0,0,1,10,0,0,20.008,20.237
+15,generated,8,8,1,180,180,0,0,3,18,0,0,61.655,61.530
+16,generated,8,8,1,180,180,0,0,3,18,0,0,82.445,82.673
+17,control (optimum-loss case),,1,0,12,12,0,0,1,2,0,0,0.250,0.259
+18,control (optimum-loss case),,1,0,12,6,6,0,0,0,0,2,0.258,0.241
+19,control (optimum-loss case),,2,0,36,36,0,0,1,4,0,0,0.269,0.274
+20,control (boundary case),,8,2,396,396,0,0,0,0,20,0,0.564,0.559
+21,control (boundary case),,4,3,96,96,0,0,1,0,14,0,4.309,3.732
+22,control (boundary case),,6,2,162,162,0,0,1,16,0,0,0.368,0.377
+23,control (boundary case),,5,2,144,144,0,0,2,14,0,0,0.680,0.722
+24,control (boundary case),,5,1,126,126,0,0,2,12,0,0,0.467,0.458

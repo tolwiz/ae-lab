@@ -1,0 +1,73 @@
+# LAB: the rules
+
+One frozen benchmark, one judge, one scoreboard. Explore cheaply; audit only the effects that show up on the scoreboard.
+
+## 1. What counts as the same engine
+
+A system is an Apperception Engine if, given a sensory sequence, it:
+
+- returns an explicit theory in Evans's language (typed signature, initial conditions, static rules, causal rules, constraints);
+- returns a theory whose trace covers the sequence and satisfies the four unity conditions: spatial, conceptual, static, temporal (Defs. 11 to 16 of "Making sense of sensory input"). Hard requirement, checked by the judge. Spatial unity is the condition of Evans's program: every two objects are linked by binary atoms read in either direction. Def. 12 as written asks for directed chains, which is stronger; the judge reports that reading for every task without requiring it (`judge/SPATIAL_UNITY.md`), and many theories of the baseline fail it (`runs/baseline/NOTES.md`);
+- reports the theory's cost (Def. 17: initial atoms, plus body atoms + 1 for each rule). Lower is better. Certified global minimality is not required;
+- is scored by exact prediction of held-out values, with no partial credit, as in "Evaluating the Apperception Engine".
+
+A model that predicts without such a theory is out of scope. A differentiable or neural method is in scope only if it outputs a discrete theory that passes the judge.
+
+## 2. The benchmark (version 2)
+
+- **Fidelity.** 40 of the 356 prediction tasks of Evans's evaluation, a fixed number per domain, with his scoring: a task counts only if every held-out value is predicted exactly. Purpose: we did not break the original.
+- **Scale.** ECA with a growing number of cells and time steps, two rules per rung; ground truth from the automaton. The reported figure is the highest rung on which every task is solved. Purpose: the bottleneck.
+- **Stream.** An ECA world shown one step at a time: at each step the solver must predict the next one. A step is scored only when the rows shown so far determine the next row; on the others the score records apart whether the solver abstained or gave a row that can follow. Metric: scored steps solved and cumulative CPU. The baseline re-solves from scratch at each step.
+- **Reuse.** Families of ECA worlds that share their rule, sources first and then targets. Metric: targets solved and cumulative CPU over the family. The baseline solves each task independently.
+
+Details: `bench/README.md`, `bench/stream/DESIGN.md`. Each track has two sizes: `quick` for exploring and `full` for confirming. Noise, actions and an explicit way to abstain are deferred to a later version.
+
+Budgets, per task, part of the benchmark: CPU seconds for the solver's whole process tree, and 4,096 MiB of resident memory. A solver that passes either is stopped and the task fails. The limit applies to the sum over the solver's live processes, sampled five times a second; the peak shown on the scoreboard is the highest of those samples.
+
+| | Fidelity | Scale | Stream | Reuse |
+|---|---:|---:|---:|---:|
+| quick, CPU s per task | 20 | 30 | 20 | 20 |
+| quick, tasks | 40 | 12 | 28 | 30 |
+| full, CPU s per task | 300 | 300 | 60 | 60 |
+| full, tasks | 40 | 20 | 96 | 240 |
+
+Quick Fidelity plus quick Scale take at most 19.3 minutes of CPU; the four quick tracks at most 38.7. The full size takes up to about 11 hours. Measured on an AMD Ryzen 5 2600 (6 cores, 12 threads, 16 GB RAM), one task at a time.
+
+A solver is a command started once per task: `COMMAND {task} {theory} {budget} {state}`. It reads the task file, writes its theory file and exits; exit status 124 means the budget ran out before it had a theory. `score.json` records for every task whether it was solved or why not: wrong prediction, invalid theory, timeout, memory, no theory. `{state}` is a directory shared by the tasks of one stream or family, empty at their start. Formats: `judge/FORMAT.md`.
+
+## 3. Promotion rule
+
+A run moves from exploration to confirmation when both hold:
+
+- **Guard rails.** 100% of returned theories pass the judge. On Fidelity it is not worse than the baseline at the same budget (paired McNemar test).
+- **Borderline tasks.** A task whose outcome changed between two runs of the same solver on the same benchmark is listed in `runs/borderline.json` and marked on the scoreboard. `tools/promote.py` leaves these tasks out of every comparison. Any re-run that changes an outcome adds the task (`tools/stability.py --update`); none is removed within a benchmark version.
+- **At least one gain.** Scale: one rung more than the baseline at the same budget, or at least 2x less CPU on the highest common rung. Stream and reuse: at least 2x less cumulative CPU at equal accuracy, or more exact predictions at equal budget.
+
+For an idea that adds a function from Kant's cognitive architecture, the gain is a paired with/without ablation that shows a difference on any track.
+
+Confirmation: a different model re-runs it from a clean clone on held-out seeds and tries to break it. Preregistration and audits live only there.
+
+What a score proves. `score.json` is written by the harness on the machine of whoever runs it; its seal detects accidental edits and is not a signature. The theories a run returns on development seeds are kept under `runs/<id>/theories/`, with their digests in the score, and `judge/rejudge.py` judges them again: this proves that each theory fits its task, not which method produced it or within what budget. A row therefore enters `SCOREBOARD.md` only when the maintainer has produced it or has re-run it from a clean clone: a score file received from someone else is a claim. The harness and the solver run as the same user, so the held-out seeds and the truth of a task stay hidden from a solver only if the confirming run puts the solver in a sandbox that cannot read them. The development tasks are public, truth included.
+
+## 4. Exploring
+
+- One idea per run, in its own git worktree, time-boxed. No approvals, no audits.
+- A run ends with `runs/<id>/score.json` on the quick tracks (written by `judge/harness.py` only), `NOTES.md` (5 lines at most), and one line in `REGISTRY.md`. `make scoreboard` then rebuilds `SCOREBOARD.md`.
+- When an idea dies, take the next card in `ideas/` without asking.
+- Change one thing at a time when comparing.
+- Never touch `bench/` or `judge/`.
+- Do not read the held-out seeds. They live outside the repository, at the path in `AE_LAB_HELDOUT`, and only the harness reads them, during confirmation (`--heldout`).
+- Do not read the truth of a task: a solver gets the task file and nothing else.
+
+## 5. Frozen means enforced
+
+- `bench/` and `judge/` are compared with the committed manifest `FROZEN.sha256` by `make check-frozen`, locally and by a GitHub Action on every push.
+- Changing either one means a new benchmark VERSION, never an in-place edit. `tools/frozen.py write` refuses to rewrite the manifest while `bench/VERSION` is unchanged, and the GitHub Action fails a push or pull request that changes the manifest without changing `bench/VERSION`.
+- Before this rule was enforced, and before any run other than the baseline existed, the manifest of version 1 was rewritten in place twice (CPU-time budgets and explicit outcomes; then the stream changes). Every `score.json` records the digests of `bench/` and `judge/` it was produced with: scores are comparable only when these are equal, and `tools/promote.py` refuses the others.
+- Version 2 has the tasks, budgets and validity conditions of version 1. It changes what is recorded: the returned theories are kept, each task records whether its trace was seen to repeat and the memory peak that the limit applies to, the scoreboard counts the solved tasks that also pass Def. 12 as written, and the judge has five more controls.
+- `make judge-selftest` must pass before any score is written. The judge takes a task file and a theory file, recomputes everything itself, and trusts no prediction or cost reported by a solver.
+
+## 6. Writing
+
+- Every number in a public file is copied from a source report. A limit sits next to every result.
+- No novelty claims. No "significant" without a test.

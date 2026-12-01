@@ -1,0 +1,4 @@
+{
+ "quick": {"rules": [110, 90, 184], "cells": 5, "steps": 8, "sources": 4, "targets": 6},
+ "full": {"rules": [22, 30, 54, 60, 90, 106, 110, 126, 150, 154, 170, 184], "cells": 7, "steps": 10, "sources": 8, "targets": 12}
+}

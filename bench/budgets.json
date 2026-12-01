@@ -1,0 +1,7 @@
+{
+ "memory_mib": 4096,
+ "fidelity": {"quick": 20, "full": 300},
+ "scale": {"quick": 30, "full": 300},
+ "stream": {"quick": 20, "full": 60},
+ "reuse": {"quick": 20, "full": 60}
+}

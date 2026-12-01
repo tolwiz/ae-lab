@@ -1,0 +1,5 @@
+history,repetition,objects,time_steps,resets,paired_answers,identical_and_certified,paired_answers_beyond_step_8,identical_beyond_step_8,transitions_losing_every_cheapest_theory,of_which_beyond_step_8,cpu_s_updating,cpu_s_rebuilding
+1,1,4,32,1,306,306,225,225,2,1,35.827,36.348
+1,2,4,32,1,306,306,225,225,2,1,36.028,36.788
+2,1,4,32,1,306,306,225,225,3,1,6.001,5.943
+2,2,4,32,1,306,306,225,225,3,1,5.888,5.957

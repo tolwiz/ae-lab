@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Run Evans's engine on one task and write its theory in the judge's format.
+
+usage: run_task.py TASK.json THEORY.json BUDGET_SECONDS
+
+Fidelity tasks are run from the original upstream input file with the upstream `solve`
+executable. Generated ECA tasks are written in the upstream input format and run with the
+`ecan` driver (same template constructor, any number of cells). The budget is CPU time. The
+engine gets the budget minus a margin for exporting; when its process tree has used that much
+CPU its solver is interrupted and the best theory found so far is exported, which is how the
+engine behaves at its own time limit. Exit status: 0 a theory was written, 124 the budget ran
+out before the engine found any theory, anything else is a failure of this wrapper.
+"""
+import json, os, shutil, signal, subprocess, sys, tempfile, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import export
+
+BUILD = os.path.join(HERE, 'build')
+UP = os.path.join(HERE, 'upstream')
+# domain -> (arguments of `solve`, whether upstream keeps searching after the first template with a solution)
+SOLVE_ARGS = {
+    'eca': (lambda f: ['eca', f], False),
+    'music': (lambda f: ['music', f], False),
+    'rhythm': (lambda f: ['rhythm', f], False),
+    'sw': (lambda f: ['sw', f], True),
+    'binding': (lambda f: ['binding', f], False),
+    'occlusion': (lambda f: ['occlusion', f[len('input_occlusion_'):-len('.lp')]], False),
+}
+
+
+def engine_cpu(pid):
+    """CPU seconds of the engine process and of the children it has waited for."""
+    try:
+        with open('/proc/%d/stat' % pid) as f:
+            rest = f.read().rsplit(')', 1)[1].split()
+    except (OSError, IndexError):
+        return 0.0
+    return sum(int(x) for x in rest[11:15]) / float(os.sysconf('SC_CLK_TCK'))
+
+
+def eca_input(task):
+    """A generated ECA task in the input format of upstream's data/eca files."""
+    L = []
+    for t in sorted(task['given'], key=int):
+        for a in task['given'][t]:
+            L.append('senses(s(%s, %s), %s).' % (a[0], a[1], t))
+    L += ['is_object(%s).' % o for o in task['objects']]
+    L.append('is_time(1..%d).' % task['steps'])
+    L += ['is_concept(c_on).', 'is_concept(c_off).',
+          ':- holds(s(c_on, X), T), holds(s(c_off, X), T).',
+          ':- permanent(isa(t_sensor, X)), is_time(T), not holds(s(c_on, X), T), not holds(s(c_off, X), T).',
+          'incompossible(s(c_on, X), s(c_off, X)) :- permanent(isa(t_sensor, X)).',
+          'exclusion_output("c_on+c_off").']
+    return '\n'.join(L) + '\n'
+
+
+def main():
+    task_path, out_path, budget = sys.argv[1], sys.argv[2], float(sys.argv[3])
+    start = time.time()
+    task = json.load(open(task_path))
+    margin = min(20.0, max(4.0, 0.15 * budget))
+    cpu_limit = budget - margin
+    os.makedirs(os.path.join(BUILD, 'runs'), exist_ok=True)
+    run = tempfile.mkdtemp(prefix='run_', dir=os.path.join(BUILD, 'runs'))
+    try:
+        os.symlink(os.path.join(UP, 'asp'), os.path.join(run, 'asp'))
+        os.mkdir(os.path.join(run, 'temp'))
+        os.mkdir(os.path.join(run, 'calls'))
+        os.mkdir(os.path.join(run, 'bin'))
+        shim = os.path.join(run, 'bin', 'clingo')
+        with open(shim, 'w') as f:
+            f.write('#!/bin/sh\nexec "%s" -B "%s" "$@"\n' % (sys.executable, os.path.join(HERE, 'clingo_shim.py')))
+        os.chmod(shim, 0o755)
+        src = task.get('source')
+        if src and src.get('kind') == 'upstream':
+            os.symlink(os.path.join(UP, 'data'), os.path.join(run, 'data'))
+            make_args, keep_searching = SOLVE_ARGS[src['domain']]
+            cmd = [os.path.join(BUILD, 'solve')] + make_args(src['file'])
+        elif src and src.get('kind') == 'eca':
+            os.makedirs(os.path.join(run, 'data', 'gen'))
+            with open(os.path.join(run, 'data', 'gen', 'task.lp'), 'w') as f:
+                f.write(eca_input(task))
+            cmd, keep_searching = [os.path.join(BUILD, 'ecan'), str(len(task['objects'])), 'data/gen', 'task.lp'], False
+        else:
+            sys.stderr.write('the baseline cannot run this kind of task\n')
+            return 3
+        env = dict(os.environ)
+        env['PATH'] = os.path.join(run, 'bin') + os.pathsep + env.get('PATH', '')
+        env['AELAB_CPU_LIMIT'] = repr(cpu_limit)
+        env['AELAB_CALLS'] = os.path.join(run, 'calls')
+        env['AELAB_CLINGO_PY'] = os.path.join(BUILD, 'venv', 'bin', 'python')
+        # the engine is started through a tiny shell so that it learns its own process id
+        p = subprocess.Popen(['/bin/sh', '-c', 'AELAB_ENGINE_PID=$$ exec "$@"', 'engine'] + cmd, cwd=run, env=env,
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, process_group=0)
+        # the solver calls stop themselves at the CPU limit; this loop only ends an engine that
+        # keeps working past it (generating further templates) or hangs
+        while p.poll() is None:
+            if engine_cpu(p.pid) > cpu_limit + 1.0 or time.time() - start > 4 * budget + 60:
+                try:
+                    os.killpg(p.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                p.wait()
+                break
+            time.sleep(0.2)
+        # the engine's answer: the first template with a solution, or the cheapest one where upstream keeps searching
+        best = None
+        for name in sorted(os.listdir(os.path.join(run, 'calls'))):
+            found = export.last_answer(open(os.path.join(run, 'calls', name)).read())
+            if found is None:
+                continue
+            if best is None or (keep_searching and found[1] is not None and best[1] is not None and found[1] < best[1]):
+                best = found
+            if not keep_searching:
+                break
+        if best is None:
+            sys.stderr.write('no theory within the budget\n')
+            return 124
+        if os.environ.get('AELAB_DUMP_ANSWER'):
+            with open(os.environ['AELAB_DUMP_ANSWER'], 'w') as f:
+                f.write(best[0])
+        theory = export.export(best[0], task)
+        said = set(best[0].split()) & {'correct', 'incorrect'}
+        theory['note'] = 'upstream calls its own answer: %s' % (', '.join(sorted(said)) or 'nothing')
+        with open(out_path, 'w') as f:
+            json.dump(theory, f, indent=1, sort_keys=True)
+            f.write('\n')
+        return 0
+    finally:
+        if not os.environ.get('AELAB_KEEP_RUN'):
+            shutil.rmtree(run, ignore_errors=True)
+
+
+if __name__ == '__main__':
+    sys.exit(main())

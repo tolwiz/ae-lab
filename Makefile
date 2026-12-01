@@ -1,0 +1,41 @@
+# AE Lab. Every target runs from the repository root.
+PY ?= python3 -B
+BASELINE = $(PY) baseline/run_task.py {task} {theory} {budget}
+NICE ?= nice -n 19
+
+.PHONY: judge-selftest check-frozen baseline-fetch baseline baseline-full scoreboard rejudge recount
+
+judge-selftest:
+	$(PY) judge/selftest.py
+
+check-frozen:
+	$(PY) tools/frozen.py check
+
+baseline-fetch:
+	sh baseline/fetch.sh
+
+# The baseline row of the scoreboard, quick size: Evans's engine under the judge.
+baseline: check-frozen judge-selftest baseline-fetch
+	$(NICE) $(PY) judge/harness.py --run baseline --track fidelity --size quick --solver '$(BASELINE)'
+	$(NICE) $(PY) judge/harness.py --run baseline --track scale --size quick --solver '$(BASELINE)'
+	$(NICE) $(PY) judge/harness.py --run baseline --track stream --size quick --solver '$(BASELINE)'
+	$(NICE) $(PY) judge/harness.py --run baseline --track reuse --size quick --solver '$(BASELINE)'
+	$(PY) judge/scoreboard.py
+
+# The same on the full size (hours).
+baseline-full: check-frozen judge-selftest baseline-fetch
+	$(NICE) $(PY) judge/harness.py --run baseline --track fidelity --size full --solver '$(BASELINE)'
+	$(NICE) $(PY) judge/harness.py --run baseline --track scale --size full --solver '$(BASELINE)'
+	$(NICE) $(PY) judge/harness.py --run baseline --track stream --size full --solver '$(BASELINE)'
+	$(NICE) $(PY) judge/harness.py --run baseline --track reuse --size full --solver '$(BASELINE)'
+	$(PY) judge/scoreboard.py
+
+scoreboard:
+	$(PY) judge/scoreboard.py
+
+# Judge again the theories kept by a run: make rejudge RUN=baseline
+rejudge:
+	$(PY) judge/rejudge.py $(RUN)
+
+recount:
+	$(PY) prior/recount.py

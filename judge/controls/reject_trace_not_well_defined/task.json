@@ -1,0 +1,28 @@
+{
+ "constraints": [
+  {
+   "xor": [
+    "p",
+    "q"
+   ]
+  }
+ ],
+ "format": "ae-lab-task/1",
+ "given": {
+  "1": [
+   [
+    "p",
+    "a"
+   ]
+  ]
+ },
+ "id": "control-frame",
+ "input_predicates": {
+  "p": 1,
+  "q": 1
+ },
+ "objects": [
+  "a"
+ ],
+ "steps": 3
+}

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+# fetched upstream engine and build products: never committed
+baseline/upstream/
+baseline/build/
+# scratch and local outputs
+scratch/
+*.log
+# held-out seeds live outside the repository; this is a second line of defence
+heldout_seeds.json

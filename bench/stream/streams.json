@@ -1,0 +1,4 @@
+{
+ "quick": {"worlds": 4, "cells": 5, "steps": 10, "first_prefix": 3},
+ "full": {"worlds": 4, "cells": 9, "steps": 16, "first_prefix": 4}
+}

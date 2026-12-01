@@ -1,0 +1,17 @@
+world,family,objects,prediction_opportunities,no_reuse_all_theories_correct,no_reuse_all_theories_wrong,no_reuse_all_theories_undetermined,no_reuse_cheapest_only_correct,no_reuse_cheapest_only_wrong,no_reuse_cheapest_only_undetermined,reuse_all_theories_correct,reuse_all_theories_wrong,reuse_all_theories_undetermined,reuse_cheapest_only_correct,reuse_cheapest_only_wrong,reuse_cheapest_only_undetermined,reuse_empty_first_episode_all_theories_correct,reuse_empty_first_episode_all_theories_wrong,reuse_empty_first_episode_all_theories_undetermined,reuse_empty_first_episode_cheapest_only_correct,reuse_empty_first_episode_cheapest_only_wrong,reuse_empty_first_episode_cheapest_only_undetermined
+01,"hidden state, one input",4,28,20,0,8,25,0,3,25,0,3,28,0,0,20,0,8,25,0,3
+02,"hidden state, one input",4,28,8,0,20,19,2,7,14,0,14,17,0,11,8,0,20,19,2,7
+03,"hidden state, one input",4,28,4,0,24,12,2,14,15,0,13,18,2,8,4,0,24,12,2,14
+04,"hidden state, one input",4,28,3,0,25,9,0,19,16,0,12,21,1,6,3,0,25,9,0,19
+05,"hidden state, one input",4,28,12,0,16,17,0,11,21,0,7,24,0,4,12,0,16,17,0,11
+06,"hidden state, one input",4,28,14,0,14,18,0,10,21,0,7,24,0,4,14,0,14,18,0,10
+07,"hidden state, one input",4,28,12,0,16,22,0,6,16,0,12,16,1,11,12,0,16,22,0,6
+08,"hidden state, one input",4,28,6,0,22,10,7,11,16,0,12,20,2,6,6,0,22,10,7,11
+09,"no hidden state, one or two inputs",4,28,16,0,12,18,1,9,24,0,4,27,1,0,16,0,12,18,1,9
+10,"no hidden state, one or two inputs",4,28,15,0,13,20,5,3,22,0,6,25,1,2,15,0,13,20,5,3
+11,"no hidden state, one or two inputs",4,28,18,0,10,21,2,5,26,0,2,27,1,0,18,0,10,21,2,5
+12,"no hidden state, one or two inputs",4,28,17,0,11,17,3,8,25,0,3,28,0,0,17,0,11,17,3,8
+13,"no hidden state, one or two inputs",4,28,22,0,6,22,0,6,28,0,0,28,0,0,22,0,6,22,0,6
+14,"no hidden state, one or two inputs",4,28,17,0,11,18,0,10,24,0,4,26,2,0,17,0,11,18,0,10
+15,"no hidden state, one or two inputs",4,28,21,0,7,23,1,4,25,0,3,28,0,0,21,0,7,23,1,4
+16,"no hidden state, one or two inputs",4,28,20,0,8,21,1,6,28,0,0,28,0,0,20,0,8,21,1,6

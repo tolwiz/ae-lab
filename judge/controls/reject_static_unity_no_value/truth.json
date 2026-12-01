@@ -1,0 +1,24 @@
+{
+ "format": "ae-lab-truth/1",
+ "held_out": {
+  "3": [
+   [
+    "on",
+    "a"
+   ],
+   [
+    "on",
+    "b"
+   ],
+   [
+    "on",
+    "c"
+   ],
+   [
+    "on",
+    "d"
+   ]
+  ]
+ },
+ "id": "control-four-lamps"
+}

@@ -1,0 +1,121 @@
+{
+ "constraints": [
+  {
+   "xor": [
+    "on",
+    "off"
+   ]
+  },
+  {
+   "xor": [
+    "m1",
+    "m2"
+   ]
+  },
+  {
+   "xor": [
+    "k1",
+    "k2"
+   ]
+  }
+ ],
+ "cost": 8,
+ "format": "ae-lab-theory/1",
+ "initial": [
+  [
+   "on",
+   "a"
+  ],
+  [
+   "m1",
+   "a"
+  ],
+  [
+   "k2",
+   "a"
+  ]
+ ],
+ "objects": {
+  "a": "s"
+ },
+ "permanent": [],
+ "predicates": {
+  "k1": {
+   "args": [
+    "s"
+   ],
+   "kind": "fluent"
+  },
+  "k2": {
+   "args": [
+    "s"
+   ],
+   "kind": "fluent"
+  },
+  "m1": {
+   "args": [
+    "s"
+   ],
+   "kind": "fluent"
+  },
+  "m2": {
+   "args": [
+    "s"
+   ],
+   "kind": "fluent"
+  },
+  "off": {
+   "args": [
+    "s"
+   ],
+   "kind": "fluent"
+  },
+  "on": {
+   "args": [
+    "s"
+   ],
+   "kind": "fluent"
+  }
+ },
+ "rules": [
+  {
+   "body": [
+    [
+     "m1",
+     "X"
+    ]
+   ],
+   "head": [
+    "m2",
+    "X"
+   ],
+   "kind": "causal",
+   "vars": {
+    "X": "s"
+   }
+  },
+  {
+   "body": [
+    [
+     "k2",
+     "X"
+    ],
+    [
+     "m2",
+     "X"
+    ]
+   ],
+   "head": [
+    "off",
+    "X"
+   ],
+   "kind": "static",
+   "vars": {
+    "X": "s"
+   }
+  }
+ ],
+ "types": {
+  "s": "object"
+ }
+}

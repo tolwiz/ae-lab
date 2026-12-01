@@ -1,0 +1,65 @@
+{
+ "constraints": [
+  {
+   "exists_unique": "shows"
+  }
+ ],
+ "cost": 5,
+ "format": "ae-lab-theory/1",
+ "initial": [
+  [
+   "shows",
+   "x",
+   "la"
+  ]
+ ],
+ "objects": {
+  "x": "s"
+ },
+ "permanent": [
+  [
+   "succ",
+   "lf",
+   "la"
+  ]
+ ],
+ "predicates": {
+  "shows": {
+   "args": [
+    "s",
+    "letter"
+   ],
+   "kind": "fluent"
+  }
+ },
+ "rules": [
+  {
+   "body": [
+    [
+     "shows",
+     "S",
+     "L"
+    ],
+    [
+     "succ",
+     "L",
+     "M"
+    ]
+   ],
+   "head": [
+    "shows",
+    "S",
+    "M"
+   ],
+   "kind": "causal",
+   "vars": {
+    "L": "letter",
+    "M": "letter",
+    "S": "s"
+   }
+  }
+ ],
+ "types": {
+  "s": "object"
+ }
+}

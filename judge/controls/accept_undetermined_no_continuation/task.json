@@ -1,0 +1,35 @@
+{
+ "constraints": [
+  {
+   "xor": [
+    "on",
+    "off"
+   ]
+  }
+ ],
+ "format": "ae-lab-task/1",
+ "given": {
+  "2": [
+   [
+    "on",
+    "b"
+   ]
+  ],
+  "5": [
+   [
+    "on",
+    "b"
+   ]
+  ]
+ },
+ "id": "control-example-1-loose",
+ "input_predicates": {
+  "off": 1,
+  "on": 1
+ },
+ "objects": [
+  "a",
+  "b"
+ ],
+ "steps": 10
+}

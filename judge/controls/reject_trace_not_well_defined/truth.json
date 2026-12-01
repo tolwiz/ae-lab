@@ -1,0 +1,12 @@
+{
+ "format": "ae-lab-truth/1",
+ "held_out": {
+  "3": [
+   [
+    "p",
+    "a"
+   ]
+  ]
+ },
+ "id": "control-frame"
+}

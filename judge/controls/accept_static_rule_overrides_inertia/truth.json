@@ -1,0 +1,12 @@
+{
+ "format": "ae-lab-truth/1",
+ "held_out": {
+  "4": [
+   [
+    "off",
+    "a"
+   ]
+  ]
+ },
+ "id": "control-override"
+}

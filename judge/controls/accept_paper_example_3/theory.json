@@ -1,0 +1,187 @@
+{
+ "constraints": [
+  {
+   "xor": [
+    "on",
+    "off"
+   ]
+  },
+  {
+   "xor": [
+    "p1",
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "exists_unique": "r"
+  }
+ ],
+ "cost": 16,
+ "format": "ae-lab-theory/1",
+ "initial": [
+  [
+   "p1",
+   "b"
+  ],
+  [
+   "p2",
+   "a"
+  ],
+  [
+   "r",
+   "a",
+   "b"
+  ],
+  [
+   "r",
+   "b",
+   "a"
+  ]
+ ],
+ "objects": {
+  "a": "s",
+  "b": "s"
+ },
+ "permanent": [],
+ "predicates": {
+  "off": {
+   "args": [
+    "s"
+   ],
+   "kind": "fluent"
+  },
+  "on": {
+   "args": [
+    "s"
+   ],
+   "kind": "fluent"
+  },
+  "p1": {
+   "args": [
+    "s"
+   ],
+   "kind": "fluent"
+  },
+  "p2": {
+   "args": [
+    "s"
+   ],
+   "kind": "fluent"
+  },
+  "p3": {
+   "args": [
+    "s"
+   ],
+   "kind": "fluent"
+  },
+  "r": {
+   "args": [
+    "s",
+    "s"
+   ],
+   "kind": "fluent"
+  }
+ },
+ "rules": [
+  {
+   "body": [
+    [
+     "p1",
+     "X"
+    ]
+   ],
+   "head": [
+    "p2",
+    "X"
+   ],
+   "kind": "causal",
+   "vars": {
+    "X": "s"
+   }
+  },
+  {
+   "body": [
+    [
+     "p2",
+     "X"
+    ]
+   ],
+   "head": [
+    "p3",
+    "X"
+   ],
+   "kind": "causal",
+   "vars": {
+    "X": "s"
+   }
+  },
+  {
+   "body": [
+    [
+     "p3",
+     "X"
+    ]
+   ],
+   "head": [
+    "p1",
+    "X"
+   ],
+   "kind": "causal",
+   "vars": {
+    "X": "s"
+   }
+  },
+  {
+   "body": [
+    [
+     "p1",
+     "X"
+    ]
+   ],
+   "head": [
+    "on",
+    "X"
+   ],
+   "kind": "static",
+   "vars": {
+    "X": "s"
+   }
+  },
+  {
+   "body": [
+    [
+     "p2",
+     "X"
+    ]
+   ],
+   "head": [
+    "on",
+    "X"
+   ],
+   "kind": "static",
+   "vars": {
+    "X": "s"
+   }
+  },
+  {
+   "body": [
+    [
+     "p3",
+     "X"
+    ]
+   ],
+   "head": [
+    "off",
+    "X"
+   ],
+   "kind": "static",
+   "vars": {
+    "X": "s"
+   }
+  }
+ ],
+ "types": {
+  "s": "object"
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "constraints": [
+  {
+   "xor": [
+    "on",
+    "off"
+   ]
+  }
+ ],
+ "cost": 1,
+ "format": "ae-lab-theory/1",
+ "initial": [
+  [
+   "on",
+   "a"
+  ]
+ ],
+ "objects": {
+  "a": "s"
+ },
+ "permanent": [],
+ "predicates": {
+  "off": {
+   "args": [
+    "s"
+   ],
+   "kind": "fluent"
+  },
+  "on": {
+   "args": [
+    "s"
+   ],
+   "kind": "fluent"
+  }
+ },
+ "rules": [],
+ "types": {
+  "s": "object"
+ }
+}

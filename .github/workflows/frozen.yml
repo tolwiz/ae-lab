@@ -1,0 +1,17 @@
+name: frozen
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: bench/ and judge/ match the manifest
+        run: python3 tools/frozen.py check
+      - name: a changed manifest comes with a new bench/VERSION
+        run: python3 tools/frozen.py version-rule "${{ github.event.pull_request.base.sha || github.event.before }}"
+      - name: the judge passes its own controls
+        run: python3 judge/selftest.py
+      - name: the published totals of prior/ follow from the tables
+        run: python3 prior/recount.py

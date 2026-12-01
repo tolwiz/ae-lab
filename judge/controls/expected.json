@@ -1,0 +1,177 @@
+{
+ "accept_background_letters": {
+  "correct": true,
+  "cost": 4,
+  "reason": null,
+  "valid": true
+ },
+ "accept_four_lamps_ring": {
+  "correct": true,
+  "cost": 8,
+  "reason": null,
+  "valid": true
+ },
+ "accept_oscillator": {
+  "correct": true,
+  "cost": 5,
+  "reason": null,
+  "valid": true
+ },
+ "accept_paper_example_3": {
+  "correct": true,
+  "cost": 16,
+  "reason": null,
+  "valid": true
+ },
+ "accept_permanent_relation": {
+  "correct": true,
+  "cost": 16,
+  "reason": null,
+  "valid": true
+ },
+ "accept_static_rule_overrides_inertia": {
+  "correct": true,
+  "cost": 8,
+  "reason": null,
+  "valid": true
+ },
+ "accept_undetermined_no_continuation": {
+  "compatible": false,
+  "correct": false,
+  "cost": 16,
+  "reason": null,
+  "valid": true
+ },
+ "accept_undetermined_other_continuation": {
+  "compatible": true,
+  "correct": false,
+  "cost": 5,
+  "reason": null,
+  "valid": true
+ },
+ "accept_undetermined_true_continuation": {
+  "compatible": true,
+  "correct": true,
+  "cost": 3,
+  "reason": null,
+  "valid": true
+ },
+ "accept_valid_but_wrong_prediction": {
+  "correct": false,
+  "cost": 16,
+  "reason": null,
+  "valid": true
+ },
+ "reject_background_changed": {
+  "correct": null,
+  "cost": null,
+  "reason": "bad_atoms",
+  "valid": false
+ },
+ "reject_conceptual_unity": {
+  "correct": null,
+  "cost": null,
+  "reason": "conceptual_unity",
+  "valid": false
+ },
+ "reject_constant_in_rule": {
+  "correct": null,
+  "cost": null,
+  "reason": "bad_rules",
+  "valid": false
+ },
+ "reject_cost_misreported": {
+  "correct": null,
+  "cost": null,
+  "reason": "cost_misreported",
+  "valid": false
+ },
+ "reject_ill_typed_atom": {
+  "correct": null,
+  "cost": null,
+  "reason": "ill_typed_atom",
+  "valid": false
+ },
+ "reject_not_covered": {
+  "correct": null,
+  "cost": null,
+  "reason": "not_covered",
+  "valid": false
+ },
+ "reject_not_json": {
+  "correct": null,
+  "cost": null,
+  "reason": "malformed_json",
+  "valid": false
+ },
+ "reject_predicts_but_not_a_theory": {
+  "correct": null,
+  "cost": null,
+  "reason": "input_constraint_dropped",
+  "valid": false
+ },
+ "reject_rules_contradict_sequence": {
+  "correct": null,
+  "cost": null,
+  "reason": "not_covered",
+  "valid": false
+ },
+ "reject_spatial_unity": {
+  "correct": null,
+  "cost": null,
+  "reason": "spatial_unity",
+  "valid": false
+ },
+ "reject_spatial_unity_later": {
+  "correct": null,
+  "cost": null,
+  "detail_starts": "step 2",
+  "reason": "spatial_unity",
+  "valid": false
+ },
+ "reject_spatial_unity_two_islands": {
+  "correct": null,
+  "cost": null,
+  "detail_starts": "step 1",
+  "reason": "spatial_unity",
+  "valid": false
+ },
+ "reject_static_unity": {
+  "correct": null,
+  "cost": null,
+  "reason": "static_unity",
+  "valid": false
+ },
+ "reject_static_unity_later": {
+  "correct": null,
+  "cost": null,
+  "reason": "static_unity",
+  "valid": false
+ },
+ "reject_static_unity_no_value": {
+  "correct": null,
+  "cost": null,
+  "detail_starts": "step 1:",
+  "reason": "static_unity",
+  "valid": false
+ },
+ "reject_static_unity_two_values": {
+  "correct": null,
+  "cost": null,
+  "detail_starts": "step 2:",
+  "reason": "static_unity",
+  "valid": false
+ },
+ "reject_trace_not_well_defined": {
+  "correct": null,
+  "cost": null,
+  "reason": "trace_not_well_defined",
+  "valid": false
+ },
+ "reject_unknown_field": {
+  "correct": null,
+  "cost": null,
+  "reason": "bad_theory_format",
+  "valid": false
+ }
+}

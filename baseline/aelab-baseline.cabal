@@ -1,0 +1,25 @@
+cabal-version:       2.2
+name:                aelab-baseline
+version:             1
+synopsis:            Builds Evans's solve executable and the AE Lab ECA driver from the fetched upstream sources
+build-type:          Simple
+
+-- Upstream's own solve.cabal also lists music libraries (csound-*) and split, which the
+-- solve executable does not import and which do not build with a current GHC. This file
+-- builds the same sources without them. No upstream source file is changed.
+
+common deps
+  build-depends:       base >=4.8, containers >=0.5, process >=1.6, random >=1.1, text >=1.2, directory >=1.2, universe-base >=1.0
+  default-language:    Haskell2010
+
+executable solve
+  import:              deps
+  main-is:             Solve.hs
+  hs-source-dirs:      upstream/code
+  other-modules:       ExampleTemplates, HouseData, HouseTypes, Interpretation, NoisySequenceData, OcclusionData, SokobanData, SokobanTypes, SolveTemplates, WalkerData
+
+executable ecan
+  import:              deps
+  main-is:             EcaN.hs
+  hs-source-dirs:      driver, upstream/code
+  other-modules:       Interpretation, SolveTemplates

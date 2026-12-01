@@ -1,0 +1,142 @@
+{
+ "constraints": [
+  {
+   "xor": [
+    "on",
+    "off"
+   ]
+  },
+  {
+   "exists_unique": "succ"
+  }
+ ],
+ "cost": 15,
+ "format": "ae-lab-theory/1",
+ "initial": [
+  [
+   "on",
+   "a"
+  ],
+  [
+   "on",
+   "b"
+  ],
+  [
+   "on",
+   "c"
+  ],
+  [
+   "on",
+   "d"
+  ],
+  [
+   "succ",
+   "a",
+   "b"
+  ],
+  [
+   "succ",
+   "b",
+   "c"
+  ],
+  [
+   "succ",
+   "c",
+   "d"
+  ],
+  [
+   "succ",
+   "d",
+   "a"
+  ]
+ ],
+ "objects": {
+  "a": "s",
+  "b": "s",
+  "c": "s",
+  "d": "s"
+ },
+ "permanent": [],
+ "predicates": {
+  "off": {
+   "args": [
+    "s"
+   ],
+   "kind": "fluent"
+  },
+  "on": {
+   "args": [
+    "s"
+   ],
+   "kind": "fluent"
+  },
+  "succ": {
+   "args": [
+    "s",
+    "s"
+   ],
+   "kind": "fluent"
+  }
+ },
+ "rules": [
+  {
+   "body": [
+    [
+     "succ",
+     "X",
+     "Y"
+    ],
+    [
+     "succ",
+     "Y",
+     "Z"
+    ]
+   ],
+   "head": [
+    "succ",
+    "X",
+    "Z"
+   ],
+   "kind": "causal",
+   "vars": {
+    "X": "s",
+    "Y": "s",
+    "Z": "s"
+   }
+  },
+  {
+   "body": [
+    [
+     "succ",
+     "X",
+     "Y"
+    ],
+    [
+     "succ",
+     "Y",
+     "Z"
+    ],
+    [
+     "succ",
+     "Z",
+     "W"
+    ]
+   ],
+   "head": [
+    "succ",
+    "X",
+    "W"
+   ],
+   "kind": "causal",
+   "vars": {
+    "W": "s",
+    "X": "s",
+    "Y": "s",
+    "Z": "s"
+   }
+  }
+ ],
+ "types": {
+  "s": "object"
+ }
+}

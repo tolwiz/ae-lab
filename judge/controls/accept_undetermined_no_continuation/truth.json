@@ -1,0 +1,43 @@
+{
+ "alternatives": [
+  {
+   "10": [
+    [
+     "on",
+     "a"
+    ],
+    [
+     "on",
+     "b"
+    ]
+   ]
+  },
+  {
+   "10": [
+    [
+     "on",
+     "a"
+    ],
+    [
+     "off",
+     "b"
+    ]
+   ]
+  }
+ ],
+ "determined": false,
+ "format": "ae-lab-truth/1",
+ "held_out": {
+  "10": [
+   [
+    "on",
+    "a"
+   ],
+   [
+    "on",
+    "b"
+   ]
+  ]
+ },
+ "id": "control-example-1-loose"
+}

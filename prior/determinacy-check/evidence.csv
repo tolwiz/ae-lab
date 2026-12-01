@@ -1,0 +1,15 @@
+task,group,seed,time_steps,masked_percent,predictions,original_correct,original_wrong,check_correct,check_wrong,check_abstain,abstain_where_original_wrong,abstain_where_original_correct,check_unresolved,check_plus1_correct,check_plus1_wrong,check_plus1_abstain,check_plus1_unresolved,cpu_s_original,cpu_s_with_check,cpu_s_with_check_plus1,used_in_development
+01,control,0,6,0,6,6,0,6,0,0,0,0,0,6,0,0,0,0.203,0.324,0.399,no
+02,control,0,6,0,24,24,0,24,0,0,0,0,0,24,0,0,0,0.123,0.319,0.357,no
+03,main,0,6,0,6,6,0,2,0,4,0,4,0,2,0,4,0,1.349,5.688,7.980,yes
+04,main,0,6,25,6,4,2,1,0,5,2,3,0,1,0,5,0,8.724,54.051,127.919,no
+05,main,0,12,0,12,12,0,12,0,0,0,0,0,12,0,0,0,1.232,2.372,3.964,no
+06,main,0,12,25,12,12,0,12,0,0,0,0,0,12,0,0,0,2.893,7.366,7.506,no
+07,main,1,6,0,6,6,0,2,0,4,0,4,0,2,0,4,0,1.248,5.196,7.336,no
+08,main,1,6,25,6,4,2,4,2,0,0,0,0,4,2,0,0,0.232,0.352,0.414,no
+09,main,1,12,0,12,12,0,12,0,0,0,0,0,12,0,0,0,1.260,2.389,4.090,no
+10,main,1,12,25,12,12,0,12,0,0,0,0,0,12,0,0,0,1.277,3.062,3.616,no
+11,main,2,6,0,6,6,0,2,0,4,0,4,0,2,0,4,0,0.769,3.330,8.270,no
+12,main,2,6,25,6,6,0,2,0,4,0,4,0,2,0,4,0,0.751,3.330,8.500,no
+13,main,2,12,0,12,12,0,12,0,0,0,0,0,12,0,0,0,0.824,3.978,12.127,no
+14,main,2,12,25,12,12,0,12,0,0,0,0,0,12,0,0,0,0.978,4.746,15.620,no

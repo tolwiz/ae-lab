@@ -1,0 +1,13 @@
+{
+ "format": "ae-lab-truth/1",
+ "held_out": {
+  "5": [
+   [
+    "shows",
+    "x",
+    "le"
+   ]
+  ]
+ },
+ "id": "control-letters"
+}
