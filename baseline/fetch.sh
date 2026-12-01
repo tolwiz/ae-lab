@@ -1,5 +1,6 @@
 #!/bin/sh
 # Fetch Evans's Apperception Engine at the pinned commit, build it, and install clingo.
+# With --no-build: fetch and install clingo only, without building the engine.
 # Nothing fetched or built is committed: everything goes under baseline/upstream and baseline/build.
 set -eu
 cd "$(dirname "$0")"
@@ -20,6 +21,13 @@ if [ ! -x build/venv/bin/python ]; then
     build/venv/bin/python -m pip install --quiet "clingo==$CLINGO"
 fi
 build/venv/bin/python -c "import clingo, sys; assert clingo.__version__ == '$CLINGO', clingo.__version__"
+
+# The Fidelity tasks are converted from the upstream files with clingo: that is all the judge needs.
+if [ "${1:-}" = "--no-build" ]; then
+    echo "upstream $PIN"
+    echo "clingo $CLINGO"
+    exit 0
+fi
 
 cabal build --builddir=build/dist -v0 exe:solve exe:ecan
 for exe in solve ecan; do

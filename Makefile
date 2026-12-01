@@ -3,7 +3,7 @@ PY ?= python3 -B
 BASELINE = $(PY) baseline/run_task.py {task} {theory} {budget}
 NICE ?= nice -n 19
 
-.PHONY: judge-selftest check-frozen baseline-fetch baseline baseline-full scoreboard rejudge recount
+.PHONY: judge-selftest check-frozen baseline-fetch upstream-fetch baseline baseline-full scoreboard rejudge recount
 
 judge-selftest:
 	$(PY) judge/selftest.py
@@ -13,6 +13,10 @@ check-frozen:
 
 baseline-fetch:
 	sh baseline/fetch.sh
+
+# The upstream files and clingo, without building the engine: enough to build the Fidelity tasks.
+upstream-fetch:
+	sh baseline/fetch.sh --no-build
 
 # The baseline row of the scoreboard, quick size: Evans's engine under the judge.
 baseline: check-frozen judge-selftest baseline-fetch
@@ -37,7 +41,7 @@ scoreboard:
 	$(PY) tools/scoreboard_status.py
 
 # Judge again the theories kept by a run: make rejudge RUN=baseline
-rejudge:
+rejudge: upstream-fetch
 	$(PY) judge/rejudge.py $(RUN)
 
 recount:
