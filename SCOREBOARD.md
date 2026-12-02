@@ -11,7 +11,7 @@ On the stream track a step is scored only when the rows given so far determine t
 <!-- status: tools/scoreboard_status.py -->
 ## Status of the baseline
 
-Benchmark version 2, development seeds. The quick size has been run on all four tracks. The full size has not been run yet. Added by `tools/scoreboard_status.py`.
+Benchmark version 2, development seeds. The quick size has been run on all four tracks. The full size has been run on fidelity only. Added by `tools/scoreboard_status.py`.
 
 <!-- end of status -->
 
@@ -46,6 +46,14 @@ Benchmark version 2, development seeds. The quick size has been run on all four 
 | Run | Targets solved | Sources solved | Solved, Def. 12 as written | Wrong prediction | Invalid theory | Timeout | Memory | No theory | Valid, no cycle seen | CPU s | Peak memory MiB | Commit | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | baseline | 12 of 18 | 8 of 12 | 20 of 20 | 0 | 0 | 10 | 0 | 0 | 0 | 449 | 142 | `e0afd177e543` |  |
+
+## fidelity/full
+
+40 tasks, 300 CPU seconds and 4096 MiB per task, development seeds.
+
+| Run | Solved | Solved, Def. 12 as written | Wrong prediction | Invalid theory | Timeout | Memory | No theory | Valid, no cycle seen | CPU s | Peak memory MiB | Commit | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | 31 of 40 | 1 of 31 | 1 | 0 | 7 | 0 | 1 | 0 | 11088 | 3784 | `36ac45a45304` |  |
 
 ## Borderline tasks
 
