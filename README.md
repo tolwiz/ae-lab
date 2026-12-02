@@ -42,7 +42,7 @@ First row: Evans's engine at a pinned commit (`make baseline`), 20 to 300 CPU se
 
 ## Status
 
-Done: one quick-size baseline run ([notes](runs/baseline/NOTES.md)); nearly all its solved Fidelity tasks fail Def. 12 as written. Not done: the full-size baseline, runs on held-out seeds, any other system.
+Done: quick-size baseline ([notes](runs/baseline/NOTES.md)); nearly all solved Fidelity tasks fail Def. 12 as written. Full size: Fidelity only (31/40); others pending a harness fix. Missing: held-out seeds, other systems.
 
 ## Licence
 
