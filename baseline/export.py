@@ -13,6 +13,20 @@ class ExportError(Exception):
     pass
 
 
+def distinct_rules(rules):
+    """The rules without repetitions, in their order. The engine fills numbered rule slots and can
+    put the same rule in two of them; a theory is a set of rules, and the judge counts a rule
+    once, so the theory handed in has each rule once and its cost is counted on that list.
+    Same rule: same kind, variables with their types, head and set of body atoms."""
+    seen, out = set(), []
+    for r in rules:
+        key = (r['kind'], tuple(sorted(r['vars'].items())), frozenset(tuple(a) for a in r['body']), tuple(r['head']))
+        if key not in seen:
+            seen.add(key)
+            out.append(r)
+    return out
+
+
 def parse_term(s, i=0):
     """Parse one term starting at s[i]; return (term, next index). A term is a str or (functor, [args])."""
     j = i
@@ -247,6 +261,9 @@ def export(answer_line, task):
                 raise ExportError('rule %s ranges over an empty type' % r)
         out_rules.append({'kind': d['kind'], 'vars': vs, 'body': conv_atoms[:-1], 'head': conv_atoms[-1]})
 
+    written = len(out_rules)
+    out_rules = distinct_rules(out_rules)
+
     for term in [a[0] for a in by.get('is_ground_atom', [])] + init + gen_perm:
         see(term)
 
@@ -317,6 +334,8 @@ def export(answer_line, task):
         'rules': out_rules,
     }
     theory['cost'] = len(theory['initial']) + len(theory['permanent']) + sum(len(r['body']) + 1 for r in out_rules)
+    if written != len(out_rules):
+        theory['note'] = '%d of the %d rules of the answer repeat another one and are left out' % (written - len(out_rules), written)
     return theory
 
 

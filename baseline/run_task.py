@@ -60,6 +60,22 @@ def death_guard(pgid):
     return w
 
 
+# These six statements are Richard Evans's, not ours. They are reproduced from
+#   https://github.com/RichardEvans/apperception at commit 2d38e5a3deeded7347620628da5440dc439e9207,
+#   file code/ECA.hs, lines 189-212, the function that writes upstream's ECA input files;
+#   the same text is in each of them, for example data/eca/retrodict_245_b5_t14.lp, lines 198-221.
+# Changed here: comments left out, each statement on one line. Nothing else.
+# Upstream's licence is the Apache License 2.0 (its code/LICENSE and code/solve.cabal); a copy
+# is in baseline/LICENSE-APACHE-2.0. Upstream has no NOTICE file and states no copyright line.
+UPSTREAM_ECA_STATEMENTS = [
+    'is_concept(c_on).', 'is_concept(c_off).',
+    ':- holds(s(c_on, X), T), holds(s(c_off, X), T).',
+    ':- permanent(isa(t_sensor, X)), is_time(T), not holds(s(c_on, X), T), not holds(s(c_off, X), T).',
+    'incompossible(s(c_on, X), s(c_off, X)) :- permanent(isa(t_sensor, X)).',
+    'exclusion_output("c_on+c_off").',
+]
+
+
 def eca_input(task):
     """A generated ECA task in the input format of upstream's data/eca files."""
     L = []
@@ -68,11 +84,7 @@ def eca_input(task):
             L.append('senses(s(%s, %s), %s).' % (a[0], a[1], t))
     L += ['is_object(%s).' % o for o in task['objects']]
     L.append('is_time(1..%d).' % task['steps'])
-    L += ['is_concept(c_on).', 'is_concept(c_off).',
-          ':- holds(s(c_on, X), T), holds(s(c_off, X), T).',
-          ':- permanent(isa(t_sensor, X)), is_time(T), not holds(s(c_on, X), T), not holds(s(c_off, X), T).',
-          'incompossible(s(c_on, X), s(c_off, X)) :- permanent(isa(t_sensor, X)).',
-          'exclusion_output("c_on+c_off").']
+    L += UPSTREAM_ECA_STATEMENTS
     return '\n'.join(L) + '\n'
 
 
@@ -144,7 +156,8 @@ def main():
                 f.write(best[0])
         theory = export.export(best[0], task)
         said = set(best[0].split()) & {'correct', 'incorrect'}
-        theory['note'] = 'upstream calls its own answer: %s' % (', '.join(sorted(said)) or 'nothing')
+        theory['note'] = 'upstream calls its own answer: %s%s' % (', '.join(sorted(said)) or 'nothing',
+                                                                '; ' + theory['note'] if 'note' in theory else '')
         with open(out_path, 'w') as f:
             json.dump(theory, f, indent=1, sort_keys=True)
             f.write('\n')
