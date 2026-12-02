@@ -1,0 +1,18 @@
+{
+ "ignores_sigterm": {
+  "budget_cpu_s": 1,
+  "cpu_s_max": 3.0,
+  "cpu_s_min": 1.0,
+  "memory_mib": 128,
+  "wall_s_max": 10.0,
+  "why": "timeout"
+ },
+ "memory_in_own_group": {
+  "budget_cpu_s": 30,
+  "cpu_s_max": 5.0,
+  "cpu_s_min": 0.9,
+  "memory_mib": 128,
+  "wall_s_max": 15.0,
+  "why": "memory_limit"
+ }
+}

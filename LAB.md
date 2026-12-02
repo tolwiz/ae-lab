@@ -13,7 +13,7 @@ A system is an Apperception Engine if, given a sensory sequence, it:
 
 A model that predicts without such a theory is out of scope. A differentiable or neural method is in scope only if it outputs a discrete theory that passes the judge.
 
-## 2. The benchmark (version 2)
+## 2. The benchmark (version 3)
 
 - **Fidelity.** 40 of the 356 prediction tasks of Evans's evaluation, a fixed number per domain, with his scoring: a task counts only if every held-out value is predicted exactly. Purpose: we did not break the original.
 - **Scale.** ECA with a growing number of cells and time steps, two rules per rung; ground truth from the automaton. The reported figure is the highest rung on which every task is solved. Purpose: the bottleneck.
@@ -22,7 +22,7 @@ A model that predicts without such a theory is out of scope. A differentiable or
 
 Details: `bench/README.md`, `bench/stream/DESIGN.md`. Each track has two sizes: `quick` for exploring and `full` for confirming. Noise, actions and an explicit way to abstain are deferred to a later version.
 
-Budgets, per task, part of the benchmark: CPU seconds for the solver's whole process tree, and 4,096 MiB of resident memory. A solver that passes either is stopped and the task fails. The limit applies to the sum over the solver's live processes, sampled five times a second; the peak shown on the scoreboard is the highest of those samples.
+Budgets, per task, part of the benchmark: CPU seconds for the solver's whole process tree, and 4,096 MiB of resident memory. A solver that passes either is stopped and the task fails. The limit applies to the sum over the solver's live processes, sampled five times a second; the peak shown on the scoreboard is the highest of those samples. A solver runs in a session of its own, and stopping it means killing every process of that session, whatever its process group; the same is done when a task ends by itself. The CPU of a task is the highest total read for the session, so a task stopped at a limit reports the CPU it really used.
 
 | | Fidelity | Scale | Stream | Reuse |
 |---|---:|---:|---:|---:|
@@ -35,13 +35,15 @@ Quick Fidelity plus quick Scale take at most 19.3 minutes of CPU; the four quick
 
 A solver is a command started once per task: `COMMAND {task} {theory} {budget} {state}`. It reads the task file, writes its theory file and exits; exit status 124 means the budget ran out before it had a theory. `score.json` records for every task whether it was solved or why not: wrong prediction, invalid theory, timeout, memory, no theory. `{state}` is a directory shared by the tasks of one stream or family, empty at their start. Formats: `judge/FORMAT.md`.
 
+Scaled budget. `judge/harness.py --budget-scale S` runs a track with its CPU budget multiplied by S (0.5: half). The score records the scale and keeps the result under its own key (`scale/quick@0.5`), next to the one at the full budget; the scoreboard shows it in the same table, with the scale in a Budget column. The memory limit is not scaled.
+
 ## 3. Promotion rule
 
 A run moves from exploration to confirmation when both hold:
 
 - **Guard rails.** 100% of returned theories pass the judge. On Fidelity it is not worse than the baseline at the same budget (paired McNemar test).
 - **Borderline tasks.** A task whose outcome changed between two runs of the same solver on the same benchmark is listed in `runs/borderline.json` and marked on the scoreboard. `tools/promote.py` leaves these tasks out of every comparison. Any re-run that changes an outcome adds the task (`tools/stability.py --update`); none is removed within a benchmark version.
-- **At least one gain.** Scale: one rung more than the baseline at the same budget, or at least 2x less CPU on the highest common rung. Stream and reuse: at least 2x less cumulative CPU at equal accuracy, or more exact predictions at equal budget.
+- **At least one gain.** More accuracy at the same budget, or a CPU gain: the same accuracy as the baseline with half the budget. Accuracy is the highest rung fully solved on Scale, the scored steps solved on Stream, the targets solved on Reuse. More accuracy: one rung more than the baseline, or more exact predictions. CPU gain: the run is made again with `--budget-scale 0.5` and reaches at least the accuracy that the baseline has at the full budget; a baseline that solves nothing gives no CPU gain. The CPU seconds a run reports are shown on the scoreboard and decide nothing.
 
 For an idea that adds a function from Kant's cognitive architecture, the gain is a paired with/without ablation that shows a difference on any track.
 
@@ -52,7 +54,7 @@ What a score proves. `score.json` is written by the harness on the machine of wh
 ## 4. Exploring
 
 - One idea per run, in its own git worktree, time-boxed. No approvals, no audits.
-- A run ends with `runs/<id>/score.json` on the quick tracks (written by `judge/harness.py` only), `NOTES.md` (5 lines at most), and one line in `REGISTRY.md`. `make scoreboard` then rebuilds `SCOREBOARD.md` and adds which sizes the baseline has been run on (`tools/scoreboard_status.py`).
+- A run ends with `runs/<id>/score.json` on the quick tracks (written by `judge/harness.py` only), `NOTES.md` (5 lines at most), and one line in `REGISTRY.md`. `make scoreboard` then rebuilds `SCOREBOARD.md`, which begins by saying which sizes the baseline has been run on.
 - When an idea dies, take the next card in `ideas/` without asking.
 - Change one thing at a time when comparing.
 - Never touch `bench/` or `judge/`.
@@ -65,6 +67,7 @@ What a score proves. `score.json` is written by the harness on the machine of wh
 - Changing either one means a new benchmark VERSION, never an in-place edit. `tools/frozen.py write` refuses to rewrite the manifest while `bench/VERSION` is unchanged, and the GitHub Action fails a push or pull request that changes the manifest without changing `bench/VERSION`.
 - Before this rule was enforced, and before any run other than the baseline existed, the manifest of version 1 was rewritten in place twice (CPU-time budgets and explicit outcomes; then the stream changes). Every `score.json` records the digests of `bench/` and `judge/` it was produced with: scores are comparable only when these are equal, and `tools/promote.py` refuses the others.
 - Version 2 has the tasks, budgets and validity conditions of version 1. It changes what is recorded: the returned theories are kept, each task records whether its trace was seen to repeat and the memory peak that the limit applies to, the scoreboard counts the solved tasks that also pass Def. 12 as written, and the judge has five more controls.
+- Version 3 has the tasks, budgets and validity conditions of version 2. It changes the harness. In version 2 a solver was stopped by killing the process group it was started in, and the CPU of a stopped task was that of the processes the solver had already waited for: a solver working in another process group kept running after a stop, and a task stopped at a limit could report almost no CPU. Version 3 kills the solver's whole session and reads the CPU from `/proc`; it adds the scaled budget, two controls of the harness (a solver that passes the memory limit in a process group of its own, and one that ignores SIGTERM), and the status of the baseline at the top of the scoreboard. The CPU gain of section 3 is now defined by the budget, not by the CPU a run reports.
 - `make judge-selftest` must pass before any score is written. The judge takes a task file and a theory file, recomputes everything itself, and trusts no prediction or cost reported by a solver.
 
 ## 6. Writing

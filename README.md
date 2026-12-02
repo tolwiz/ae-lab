@@ -36,13 +36,13 @@ The system:
 
 ## Benchmark
 
-Version 2, frozen: Fidelity (40 of Evans's 356 prediction tasks; at the quick size a non-regression check on easy tasks), Scale (growing ECA), Stream (step by step), Reuse (shared rule). [LAB.md](LAB.md), [bench/](bench/README.md), [judge/](judge/FORMAT.md), [SCOREBOARD.md](SCOREBOARD.md).
+Version 3, frozen: Fidelity (40 of Evans's 356 prediction tasks; at the quick size a non-regression check on easy tasks), Scale (growing ECA), Stream (step by step), Reuse (shared rule). [LAB.md](LAB.md), [bench/](bench/README.md), [judge/](judge/FORMAT.md), [SCOREBOARD.md](SCOREBOARD.md).
 
 First row: Evans's engine at a pinned commit (`make baseline`), 20 to 300 CPU seconds per task. The benchmark measures what is obtained in seconds and minutes and does not repeat Evans's 4-hour evaluation. For that budget we report the prediction accuracies published in ["Evaluating the Apperception Engine"](https://arxiv.org/abs/2007.05367), not re-run here: ECA 97.3%, rhythm and music 73.3%, Seek Whence 76.7%, binding 85.0%, occlusion 90.0%.
 
 ## Status
 
-Done: quick-size baseline ([notes](runs/baseline/NOTES.md)); nearly all solved Fidelity tasks fail Def. 12 as written. Full size: Fidelity only (31/40); others pending a harness fix. Missing: held-out seeds, other systems.
+Version 2: quick-size baseline ([notes](runs/baseline/NOTES.md)), nearly all solved Fidelity tasks failing Def. 12 as written; full-size Fidelity only (31/40). Version 3 (harness fix): pending. Missing: held-out seeds, other systems.
 
 ## Licence
 

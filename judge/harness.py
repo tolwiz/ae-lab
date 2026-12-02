@@ -2,14 +2,21 @@
 """Run a solver on one track of the benchmark under a CPU budget and score it with the judge.
 
 usage: harness.py --run RUN_ID --track TRACK --size SIZE --solver 'COMMAND {task} {theory} {budget} {state}'
-                  [--heldout] [--only N]
+                  [--heldout] [--only N] [--budget-scale S]
 
 The solver is started once per task with the task file, the path where it must write its
 theory, and the budget in CPU seconds. On the stream and reuse tracks the tasks of one stream
 or family come in order and share {state}, a directory the solver may use to keep what it
 learned; it starts empty. The solver gets nothing else. The budget is CPU time, the total of
 the solver's whole process tree; a solver that passes it, or the memory limit, is killed.
+The solver runs in a session of its own. Whenever a task ends, by itself or at a limit, every
+process of that session is killed, whatever its process group, so nothing of the solver
+outlives the task. The CPU recorded for a task is the highest total read from /proc for the
+session, so a task stopped at a limit reports the CPU its processes had really used.
 The solver's environment does not carry the path of the held-out seeds.
+--budget-scale S multiplies the CPU budget of the track by S (for example 0.5). Such a score
+never replaces the one at the full budget: it is stored under its own key, TRACK/SIZE@S, with
+`budget_scale` in the entry, and its theories are kept under theories/SIZE@S/.
 The result goes to runs/RUN_ID/score.json, which only this program writes. Every theory a
 solver returns on development seeds is kept, byte for byte, under runs/RUN_ID/theories/, and
 its digest goes into the score, so that judge/rejudge.py can recompute the verdicts later.
@@ -47,10 +54,9 @@ OUTCOMES = ('solved', 'wrong_prediction', 'invalid_theory', 'timeout', 'memory',
 PAGE = os.sysconf('SC_PAGE_SIZE')
 
 
-def tree_usage(sid):
-    """(CPU seconds used so far by every process of a session, finished children included;
-    resident memory of its live processes in MiB)."""
-    total, rss = 0, 0
+def session_stats(sid):
+    """One (pid, state, CPU ticks, resident pages) for every process of a session, zombies included."""
+    out = []
     for name in os.listdir('/proc'):
         if not name.isdigit():
             continue
@@ -61,52 +67,97 @@ def tree_usage(sid):
             continue
         if int(rest[3]) != sid:               # field 6 of stat: session id
             continue
-        total += sum(int(x) for x in rest[11:15])   # utime stime cutime cstime
-        rss += int(rest[21])                         # resident pages
-    return total / float(TICK), rss * PAGE / 1048576.0
+        # utime stime cutime cstime; resident pages
+        out.append((int(name), rest[0], sum(int(x) for x in rest[11:15]), int(rest[21])))
+    return out
+
+
+def tree_usage(sid):
+    """(CPU seconds used so far by every process of a session, finished children included;
+    resident memory of its live processes in MiB)."""
+    stats = session_stats(sid)
+    return sum(s[2] for s in stats) / float(TICK), sum(s[3] for s in stats) * PAGE / 1048576.0
+
+
+def session_pids(sid):
+    """The processes of a session that are still alive (a zombie has ended and only waits for its parent)."""
+    return [s[0] for s in session_stats(sid) if s[1] not in ('Z', 'X')]
+
+
+def kill_session(sid, patience=30.0):
+    """Kill every process of a session, whatever its process group, until none is alive.
+
+    A process started while the others are being killed belongs to the same session and is found
+    by the next pass. Returns the number of processes still alive when patience ran out: 0 unless
+    the system could not end a killed process in that time. A process that has left the session
+    (setsid) is not found: see FORMAT.md."""
+    end = time.time() + patience
+    while True:
+        pids = session_pids(sid)
+        if not pids:
+            return 0
+        if time.time() > end:
+            return len(pids)
+        for pid in pids:
+            try:
+                os.kill(pid, signal.SIGKILL)
+            except (ProcessLookupError, PermissionError):
+                pass
+        time.sleep(0.01)
 
 
 def run_solver(cmd, budget, memory_mib=None):
     start = time.time()
     env = {k: v for k, v in os.environ.items() if k != 'AE_LAB_HELDOUT'}
     p = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True, env=env)
+    sid = p.pid                               # start_new_session: the solver leads a session of its own
     killed = False
     why = None
-    tree_peak = 0.0
-    while True:
-        try:
-            pid, status, ru = os.wait4(p.pid, os.WNOHANG)
-        except ChildProcessError:
-            pid, status, ru = p.pid, 0, None
-        if pid:
-            break
-        cpu_now, rss_now = tree_usage(p.pid)
-        tree_peak = max(tree_peak, rss_now)
-        if cpu_now > budget or time.time() - start > 4 * budget + 60:
-            why = 'timeout'
-        elif memory_mib and rss_now > memory_mib:
-            why = 'memory_limit'
-        if why:
-            killed = True
-            try:
-                os.killpg(p.pid, signal.SIGKILL)
-            except ProcessLookupError:
-                pass
-            pid, status, ru = os.wait4(p.pid, 0)
-            break
-        time.sleep(0.2)
+    tree_peak = cpu_peak = 0.0
     try:
-        os.killpg(p.pid, signal.SIGKILL)      # nothing of the solver survives the task
-    except ProcessLookupError:
-        pass
-    cpu = (ru.ru_utime + ru.ru_stime) if ru else 0.0
+        while True:
+            # has the solver ended? It is not collected yet: until it is, its id cannot be given to
+            # another process, so the session id below can only mean this solver's session
+            try:
+                ended = os.waitid(os.P_PID, p.pid, os.WEXITED | os.WNOHANG | os.WNOWAIT) is not None
+            except ChildProcessError:
+                ended = True
+            cpu_now, rss_now = tree_usage(sid)
+            cpu_peak, tree_peak = max(cpu_peak, cpu_now), max(tree_peak, rss_now)
+            if ended:
+                break
+            if cpu_now > budget or time.time() - start > 4 * budget + 60:
+                why = 'timeout'
+            elif memory_mib and rss_now > memory_mib:
+                why = 'memory_limit'
+            if why:
+                killed = True
+                break
+            time.sleep(0.2)
+    finally:
+        left = kill_session(sid)              # nothing of the solver survives the task, or an interrupted harness
+    try:
+        pid, status, ru = os.wait4(p.pid, 0)
+    except ChildProcessError:
+        pid, status, ru = p.pid, 0, None
+    p.returncode = os.waitstatus_to_exitcode(status)
+    # cpu_s is the highest total read from /proc for the session: the solver's processes alive at
+    # that moment and the children they had waited for. For a solver that ends by itself the last
+    # reading is taken after its end; for one stopped at a limit it is the reading that passed the
+    # limit. The CPU the system reports for the solver's first process is used if it is higher.
+    cpu = max(cpu_peak, (ru.ru_utime + ru.ru_stime) if ru else 0.0)
     one = (ru.ru_maxrss / 1024.0) if ru else 0.0
-    code = os.waitstatus_to_exitcode(status) if not killed else None
+    code = p.returncode if not killed else None
     # peak_rss_mib is the quantity the memory limit applies to: the resident memory of all live
     # processes of the solver, added up, at the highest of the samples taken five times a second.
     # peak_process_rss_mib is the largest size of a single process, as the system reports it at exit.
     return {'killed': killed, 'why': why, 'exit': code, 'cpu_s': round(cpu, 3), 'wall_s': round(time.time() - start, 3),
-            'peak_rss_mib': round(tree_peak, 1), 'peak_process_rss_mib': round(one, 1)}
+            'peak_rss_mib': round(tree_peak, 1), 'peak_process_rss_mib': round(one, 1), 'session': sid, 'left_alive': left}
+
+
+def scale_tag(scale):
+    """'' at the full budget, otherwise '@S': the suffix of the score key and of the theories folder."""
+    return '' if scale == 1 else '@%g' % scale
 
 
 def sha_tree(folder):
@@ -163,6 +214,7 @@ def main():
     ap.add_argument('--solver', required=True)
     ap.add_argument('--heldout', action='store_true')
     ap.add_argument('--only', type=int, default=0)
+    ap.add_argument('--budget-scale', type=float, default=1.0)
     a = ap.parse_args()
 
     if not all(c.isalnum() or c in '-_' for c in a.run):
@@ -174,11 +226,16 @@ def main():
     specs = tracks.tasks(a.track, a.size, a.heldout)
     if a.only:
         specs = specs[:a.only]
+    if not 0 < a.budget_scale < float('inf'):
+        raise SystemExit('budget scale: a positive number')
     budget = tracks.budget(a.track, a.size)
+    if a.budget_scale != 1:
+        budget = budget * a.budget_scale
+        budget = int(budget) if budget == int(budget) else budget
     memory = tracks.memory_limit()
     work = tempfile.mkdtemp(prefix='aelab_')
     out_dir = os.path.join(REPO, 'runs', a.run)
-    kept = os.path.join(out_dir, 'theories', a.size)       # task ids begin with the name of the track
+    kept = os.path.join(out_dir, 'theories', a.size + scale_tag(a.budget_scale))    # task ids begin with the name of the track
     if not a.heldout:
         shutil.rmtree(os.path.join(kept, a.track), ignore_errors=True)
     rows = []
@@ -195,6 +252,8 @@ def main():
             os.makedirs(state, exist_ok=True)
             cmd = [x.format(task=task_path, theory=theory_path, budget=budget, state=state) for x in shlex.split(a.solver)]
             r = run_solver(cmd, budget, memory)
+            if r['left_alive']:
+                raise SystemExit('%s: %d processes of the solver are still alive after being killed: no score is written' % (task['id'], r['left_alive']))
             row = {'task': task['id'], 'cpu_s': r['cpu_s'], 'wall_s': r['wall_s'], 'peak_rss_mib': r['peak_rss_mib'],
                    'peak_process_rss_mib': r['peak_process_rss_mib'], 'theory_sha256': None, 'steps_checked': None, 'trace_repeats': None}
             for k in ('rung', 'group', 'role'):
@@ -248,7 +307,7 @@ def main():
     entry = {
         'track': a.track, 'size': a.size, 'seeds': 'held-out' if a.heldout else 'development',
         'bench_version': tracks.VERSION, 'bench_sha256': sha_tree(os.path.join(REPO, 'bench')), 'judge_sha256': sha_tree(HERE),
-        'budget_cpu_s': budget, 'memory_limit_mib': memory, 'solver': a.solver, 'machine': machine(), 'commit': git_commit(),
+        'budget_cpu_s': budget, 'budget_scale': a.budget_scale, 'memory_limit_mib': memory, 'solver': a.solver, 'machine': machine(), 'commit': git_commit(),
         'started_utc': started, 'finished_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
         'complete': not a.only,
         'tasks': len(rows), 'scored': sum(1 for r in rows if r['scored']), 'undetermined': sum(1 for r in rows if not r['scored']),
@@ -268,7 +327,7 @@ def main():
     score = {'format': 'ae-lab-score/1', 'run': a.run, 'results': {}}
     if os.path.isfile(path):
         score = json.load(open(path))
-    key = '%s/%s%s' % (a.track, a.size, '/held-out' if a.heldout else '')
+    key = '%s/%s%s%s' % (a.track, a.size, scale_tag(a.budget_scale), '/held-out' if a.heldout else '')
     score['results'][key] = entry
     with open(path, 'w') as f:
         json.dump(score, f, indent=1, sort_keys=True)

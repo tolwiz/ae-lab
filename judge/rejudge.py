@@ -15,6 +15,7 @@ REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(REPO, 'bench'))
 import aejudge
+import harness
 import tracks
 
 
@@ -50,7 +51,7 @@ def main():
             r = rows.get(task['id'])
             if r is None or not r.get('returned'):
                 continue
-            path = os.path.join(REPO, 'runs', run, 'theories', e['size'], task['id'] + '.json')
+            path = os.path.join(REPO, 'runs', run, 'theories', e['size'] + harness.scale_tag(e.get('budget_scale', 1)), task['id'] + '.json')
             n += 1
             if not os.path.isfile(path):
                 print('%-14s %-44s theory not kept' % (key, task['id'])); bad += 1
