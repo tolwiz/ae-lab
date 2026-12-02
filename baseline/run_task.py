@@ -40,6 +40,26 @@ def engine_cpu(pid):
     return sum(int(x) for x in rest[11:15]) / float(os.sysconf('SC_CLK_TCK'))
 
 
+def death_guard(pgid):
+    """A shell in the engine's process group that kills the group when this wrapper dies.
+
+    The engine has its own process group, so a signal sent to the wrapper's group, which is how
+    the harness stops a task at a limit, does not reach it: without the guard the engine and its
+    clingo keep running, and growing, after a task has been recorded as stopped. The guard
+    blocks reading a pipe whose only write end belongs to this wrapper; when the wrapper ends,
+    however it ends, the read returns and the guard kills its group, itself included.
+    Returns the write end, which must stay open for as long as the wrapper lives."""
+    r, w = os.pipe()
+    try:
+        subprocess.Popen(['/bin/sh', '-c', 'read _; kill -KILL 0'], stdin=r, stdout=subprocess.DEVNULL,
+                         stderr=subprocess.DEVNULL, process_group=pgid)
+    except OSError:                 # the engine has already ended: nothing to guard
+        pass
+    finally:
+        os.close(r)
+    return w
+
+
 def eca_input(task):
     """A generated ECA task in the input format of upstream's data/eca files."""
     L = []
@@ -94,6 +114,7 @@ def main():
         # the engine is started through a tiny shell so that it learns its own process id
         p = subprocess.Popen(['/bin/sh', '-c', 'AELAB_ENGINE_PID=$$ exec "$@"', 'engine'] + cmd, cwd=run, env=env,
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, process_group=0)
+        guard = death_guard(p.pid)      # held open until this wrapper ends
         # the solver calls stop themselves at the CPU limit; this loop only ends an engine that
         # keeps working past it (generating further templates) or hangs
         while p.poll() is None:
