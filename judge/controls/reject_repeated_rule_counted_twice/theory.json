@@ -1,0 +1,89 @@
+{
+ "constraints": [
+  {
+   "xor": [
+    "on",
+    "off"
+   ]
+  }
+ ],
+ "cost": 7,
+ "format": "ae-lab-theory/1",
+ "initial": [
+  [
+   "on",
+   "a"
+  ]
+ ],
+ "objects": {
+  "a": "s"
+ },
+ "permanent": [],
+ "predicates": {
+  "off": {
+   "args": [
+    "s"
+   ],
+   "kind": "fluent"
+  },
+  "on": {
+   "args": [
+    "s"
+   ],
+   "kind": "fluent"
+  }
+ },
+ "rules": [
+  {
+   "body": [
+    [
+     "on",
+     "X"
+    ]
+   ],
+   "head": [
+    "off",
+    "X"
+   ],
+   "kind": "causal",
+   "vars": {
+    "X": "s"
+   }
+  },
+  {
+   "body": [
+    [
+     "off",
+     "X"
+    ]
+   ],
+   "head": [
+    "on",
+    "X"
+   ],
+   "kind": "causal",
+   "vars": {
+    "X": "s"
+   }
+  },
+  {
+   "body": [
+    [
+     "on",
+     "X"
+    ]
+   ],
+   "head": [
+    "off",
+    "X"
+   ],
+   "kind": "causal",
+   "vars": {
+    "X": "s"
+   }
+  }
+ ],
+ "types": {
+  "s": "object"
+ }
+}

@@ -29,6 +29,12 @@
   "reason": null,
   "valid": true
  },
+ "accept_repeated_rule_counted_once": {
+  "correct": true,
+  "cost": 5,
+  "reason": null,
+  "valid": true
+ },
  "accept_static_rule_overrides_inertia": {
   "correct": true,
   "cost": 8,
@@ -108,6 +114,12 @@
   "correct": null,
   "cost": null,
   "reason": "input_constraint_dropped",
+  "valid": false
+ },
+ "reject_repeated_rule_counted_twice": {
+  "correct": null,
+  "cost": null,
+  "reason": "cost_misreported",
   "valid": false
  },
  "reject_rules_contradict_sequence": {

@@ -99,6 +99,13 @@ task_o['given'] = {'1': [[ON, 'a']], '2': [[OFF, 'a']], '3': [[ON, 'a']], '4': [
 truth_o = {'format': 'ae-lab-truth/1', 'id': 'control-oscillator', 'held_out': {'6': [[OFF, 'a']]}}
 put('accept_oscillator', task_o, truth_o, osc, True, None, True, 5)
 
+# a rule written twice is one rule: the cost counts it once (Def. 17 sums over a set of rules),
+# and a theory that counts it twice reports a cost that is not its own
+t = copy.deepcopy(osc); t['rules'] = t['rules'] + [copy.deepcopy(t['rules'][0])]
+put('accept_repeated_rule_counted_once', task_o, truth_o, t, True, None, True, 5)
+t = copy.deepcopy(t); t['cost'] = 7
+put('reject_repeated_rule_counted_twice', task_o, truth_o, t, False, 'cost_misreported')
+
 # a held-out value that the given steps do not determine: after on, off the sensor may alternate
 # or stay off (here it stays off). The truth says so and lists both continuations; the verdict
 # reports whether the theory gives one of them. That does not make the task solved or failed.

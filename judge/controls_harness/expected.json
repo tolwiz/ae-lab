@@ -4,6 +4,7 @@
   "cpu_s_max": 3.0,
   "cpu_s_min": 1.0,
   "memory_mib": 128,
+  "processes": 2,
   "wall_s_max": 10.0,
   "why": "timeout"
  },
@@ -12,6 +13,16 @@
   "cpu_s_max": 5.0,
   "cpu_s_min": 0.9,
   "memory_mib": 128,
+  "processes": 2,
+  "wall_s_max": 15.0,
+  "why": "memory_limit"
+ },
+ "thread_outlives_first": {
+  "budget_cpu_s": 30,
+  "cpu_s_max": 5.0,
+  "cpu_s_min": 0.9,
+  "memory_mib": 128,
+  "processes": 2,
   "wall_s_max": 15.0,
   "why": "memory_limit"
  }

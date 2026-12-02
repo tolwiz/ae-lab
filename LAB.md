@@ -8,12 +8,12 @@ A system is an Apperception Engine if, given a sensory sequence, it:
 
 - returns an explicit theory in Evans's language (typed signature, initial conditions, static rules, causal rules, constraints);
 - returns a theory whose trace covers the sequence and satisfies the four unity conditions: spatial, conceptual, static, temporal (Defs. 11 to 16 of "Making sense of sensory input"). Hard requirement, checked by the judge. Spatial unity is the condition of Evans's program: every two objects are linked by binary atoms read in either direction. Def. 12 as written asks for directed chains, which is stronger; the judge reports that reading for every task without requiring it (`judge/SPATIAL_UNITY.md`), and many theories of the baseline fail it (`runs/baseline/NOTES.md`);
-- reports the theory's cost (Def. 17: initial atoms, plus body atoms + 1 for each rule). Lower is better. Certified global minimality is not required;
+- reports the theory's cost (Def. 17: initial atoms, plus body atoms + 1 for each distinct rule). Lower is better. Certified global minimality is not required;
 - is scored by exact prediction of held-out values, with no partial credit, as in "Evaluating the Apperception Engine".
 
 A model that predicts without such a theory is out of scope. A differentiable or neural method is in scope only if it outputs a discrete theory that passes the judge.
 
-## 2. The benchmark (version 3)
+## 2. The benchmark (version 4)
 
 - **Fidelity.** 40 of the 356 prediction tasks of Evans's evaluation, a fixed number per domain, with his scoring: a task counts only if every held-out value is predicted exactly. Purpose: we did not break the original.
 - **Scale.** ECA with a growing number of cells and time steps, two rules per rung; ground truth from the automaton. The reported figure is the highest rung on which every task is solved. Purpose: the bottleneck.
@@ -22,7 +22,7 @@ A model that predicts without such a theory is out of scope. A differentiable or
 
 Details: `bench/README.md`, `bench/stream/DESIGN.md`. Each track has two sizes: `quick` for exploring and `full` for confirming. Noise, actions and an explicit way to abstain are deferred to a later version.
 
-Budgets, per task, part of the benchmark: CPU seconds for the solver's whole process tree, and 4,096 MiB of resident memory. A solver that passes either is stopped and the task fails. The limit applies to the sum over the solver's live processes, sampled five times a second; the peak shown on the scoreboard is the highest of those samples. A solver runs in a session of its own, and stopping it means killing every process of that session, whatever its process group; the same is done when a task ends by itself. The CPU of a task is the highest total read for the session, so a task stopped at a limit reports the CPU it really used.
+Budgets, per task, part of the benchmark: CPU seconds for the solver's whole process tree, and 4,096 MiB of resident memory. A solver that passes either is stopped and the task fails. The limit applies to the sum over the solver's live processes, sampled five times a second; the peak shown on the scoreboard is the highest of those samples. A solver runs in a session of its own, and stopping it means killing every process of that session, whatever its process group; the same is done when a task ends by itself. A process counts as alive while any of its threads is. The CPU of a task is the highest total read for the session, so a task stopped at a limit reports the CPU it really used.
 
 | | Fidelity | Scale | Stream | Reuse |
 |---|---:|---:|---:|---:|
@@ -57,6 +57,7 @@ What a score proves. `score.json` is written by the harness on the machine of wh
 - A run ends with `runs/<id>/score.json` on the quick tracks (written by `judge/harness.py` only), `NOTES.md` (5 lines at most), and one line in `REGISTRY.md`. `make scoreboard` then rebuilds `SCOREBOARD.md`, which begins by saying which sizes the baseline has been run on.
 - When an idea dies, take the next card in `ideas/` without asking.
 - Change one thing at a time when comparing.
+- Start every run, the baseline's included, in a scope with limited memory, above the 4,096 MiB of a task and below the memory of the machine: `systemd-run --user --scope -p MemoryMax=8G -p MemorySwapMax=0 -- make baseline`. The harness stops what it can see (`judge/FORMAT.md` lists what it cannot); the scope is what keeps a solver that escapes it from taking the machine down. A run that the scope stops writes no score for the track it was on.
 - Never touch `bench/` or `judge/`.
 - Do not read the held-out seeds. They live outside the repository, at the path in `AE_LAB_HELDOUT`, and only the harness reads them, during confirmation (`--heldout`).
 - Do not read the truth of a task: a solver gets the task file and nothing else.
@@ -68,6 +69,7 @@ What a score proves. `score.json` is written by the harness on the machine of wh
 - Before this rule was enforced, and before any run other than the baseline existed, the manifest of version 1 was rewritten in place twice (CPU-time budgets and explicit outcomes; then the stream changes). Every `score.json` records the digests of `bench/` and `judge/` it was produced with: scores are comparable only when these are equal, and `tools/promote.py` refuses the others.
 - Version 2 has the tasks, budgets and validity conditions of version 1. It changes what is recorded: the returned theories are kept, each task records whether its trace was seen to repeat and the memory peak that the limit applies to, the scoreboard counts the solved tasks that also pass Def. 12 as written, and the judge has five more controls.
 - Version 3 has the tasks, budgets and validity conditions of version 2. It changes the harness. In version 2 a solver was stopped by killing the process group it was started in, and the CPU of a stopped task was that of the processes the solver had already waited for: a solver working in another process group kept running after a stop, and a task stopped at a limit could report almost no CPU. Version 3 kills the solver's whole session and reads the CPU from `/proc`; it adds the scaled budget, two controls of the harness (a solver that passes the memory limit in a process group of its own, and one that ignores SIGTERM), and the status of the baseline at the top of the scoreboard. The CPU gain of section 3 is now defined by the budget, not by the CPU a run reports.
+- Version 4 has the tasks and budgets of version 3, which was cut on 2 December 2026 and replaced the same day, before any score of it was kept. It changes two things. The harness of version 3 took a process for ended when `/proc` showed it as one: a process whose first thread had ended while another still ran was not measured for memory and was not killed at the end of the task. Version 4 reads the threads. And the cost now counts distinct rules, where a rule written twice was counted twice: a theory that repeats a rule and reports the cost of version 3 is now rejected as `cost_misreported`, and each row of a score also keeps the cost the solver reported. Three more controls: a solver that works in a second thread after the first has ended, a theory with a repeated rule counted once, and the same counted twice. The harness controls are also checked through a pipe that every process of the control holds open, not only through `/proc`.
 - `make judge-selftest` must pass before any score is written. The judge takes a task file and a theory file, recomputes everything itself, and trusts no prediction or cost reported by a solver.
 
 ## 6. Writing

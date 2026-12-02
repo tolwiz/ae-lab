@@ -11,7 +11,8 @@ learned; it starts empty. The solver gets nothing else. The budget is CPU time, 
 the solver's whole process tree; a solver that passes it, or the memory limit, is killed.
 The solver runs in a session of its own. Whenever a task ends, by itself or at a limit, every
 process of that session is killed, whatever its process group, so nothing of the solver
-outlives the task. The CPU recorded for a task is the highest total read from /proc for the
+outlives the task. A process counts as alive while any of its threads is, also after its first
+thread has ended. The CPU recorded for a task is the highest total read from /proc for the
 session, so a task stopped at a limit reports the CPU its processes had really used.
 The solver's environment does not carry the path of the held-out seeds.
 --budget-scale S multiplies the CPU budget of the track by S (for example 0.5). Such a score
@@ -54,21 +55,43 @@ OUTCOMES = ('solved', 'wrong_prediction', 'invalid_theory', 'timeout', 'memory',
 PAGE = os.sysconf('SC_PAGE_SIZE')
 
 
+def stat_fields(path):
+    """The fields of a /proc stat file after the name of the program, or None if it cannot be read."""
+    try:
+        with open(path) as f:
+            return f.read().rsplit(')', 1)[1].split()
+    except (OSError, IndexError):
+        return None
+
+
 def session_stats(sid):
-    """One (pid, state, CPU ticks, resident pages) for every process of a session, zombies included."""
+    """One (pid, alive, CPU ticks, resident pages) for every process of a session, ended ones included.
+
+    A process is alive while any of its threads is. The first thread of a process can end and
+    leave the others running: /proc then shows the process itself as ended (a zombie) and with
+    no memory, although it still computes, and its CPU total still grows. So for a process
+    shown as ended every thread is read, and if one still runs the process counts as alive,
+    with the memory read from that thread."""
     out = []
     for name in os.listdir('/proc'):
         if not name.isdigit():
             continue
-        try:
-            with open('/proc/%s/stat' % name) as f:
-                rest = f.read().rsplit(')', 1)[1].split()
-        except (OSError, IndexError):
+        rest = stat_fields('/proc/%s/stat' % name)
+        if rest is None or int(rest[3]) != sid:       # field 6 of stat: session id
             continue
-        if int(rest[3]) != sid:               # field 6 of stat: session id
-            continue
-        # utime stime cutime cstime; resident pages
-        out.append((int(name), rest[0], sum(int(x) for x in rest[11:15]), int(rest[21])))
+        alive, pages = rest[0] not in ('Z', 'X'), int(rest[21])
+        if not alive:
+            try:
+                threads = os.listdir('/proc/%s/task' % name)
+            except OSError:
+                threads = []
+            for t in threads:
+                one = stat_fields('/proc/%s/task/%s/stat' % (name, t)) if t != name else None
+                if one is not None and one[0] not in ('Z', 'X'):
+                    alive, pages = True, int(one[21])     # the threads of a process share its memory
+                    break
+        # utime stime cutime cstime of the whole process, all its threads together
+        out.append((int(name), alive, sum(int(x) for x in rest[11:15]), pages))
     return out
 
 
@@ -80,8 +103,9 @@ def tree_usage(sid):
 
 
 def session_pids(sid):
-    """The processes of a session that are still alive (a zombie has ended and only waits for its parent)."""
-    return [s[0] for s in session_stats(sid) if s[1] not in ('Z', 'X')]
+    """The processes of a session that are still alive: those with at least one thread that has
+    not ended. A process with none has ended and only waits for its parent."""
+    return [s[0] for s in session_stats(sid) if s[1]]
 
 
 def kill_session(sid, patience=30.0):
@@ -255,7 +279,8 @@ def main():
             if r['left_alive']:
                 raise SystemExit('%s: %d processes of the solver are still alive after being killed: no score is written' % (task['id'], r['left_alive']))
             row = {'task': task['id'], 'cpu_s': r['cpu_s'], 'wall_s': r['wall_s'], 'peak_rss_mib': r['peak_rss_mib'],
-                   'peak_process_rss_mib': r['peak_process_rss_mib'], 'theory_sha256': None, 'steps_checked': None, 'trace_repeats': None}
+                   'peak_process_rss_mib': r['peak_process_rss_mib'], 'theory_sha256': None, 'steps_checked': None, 'trace_repeats': None,
+                   'cost_reported': None}
             for k in ('rung', 'group', 'role'):
                 if k in task:
                     row[k] = task[k]
@@ -277,7 +302,8 @@ def main():
                     v = {'valid': False, 'correct': False, 'reason': 'judge_error', 'detail': type(e).__name__, 'cost': None}
                 solved = bool(v['valid'] and v['correct'])
                 row.update(outcome='solved' if solved else 'wrong_prediction' if v['valid'] else 'invalid_theory', returned=True,
-                           valid=v['valid'], correct=solved, reason=v['reason'], detail=v.get('detail'), cost=v['cost'],
+                           valid=v['valid'], correct=solved, reason=v['reason'], detail=v.get('detail'),
+                           cost=v['cost'], cost_reported=v.get('cost_reported'),     # the judge's count, and the solver's own
                            held_out=v.get('held_out'), held_out_right=v.get('held_out_right'),
                            spatial_unity_as_written=v.get('spatial_unity_as_written'),
                            steps_checked=v.get('steps_checked'), trace_repeats=v.get('trace_repeats') if v['valid'] else None)

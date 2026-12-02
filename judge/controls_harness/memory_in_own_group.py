@@ -8,8 +8,11 @@ the child running and records the CPU of this parent alone."""
 import subprocess, sys
 
 CHILD = r"""
-import os, time
+import os, sys, time
 os.setpgid(0, 0)                         # a process group of its own
+if len(sys.argv) > 1:
+    hold = open(sys.argv[1], 'wb', buffering=0)
+    hold.write(b'.')
 start = time.time()
 while time.process_time() < 1.0:
     pass
@@ -20,4 +23,7 @@ while time.time() - start < 60:          # the control ends by itself if nothing
     time.sleep(0.05)
 """
 
-sys.exit(subprocess.call([sys.executable, '-c', CHILD]))
+if len(sys.argv) > 1:
+    hold = open(sys.argv[1], 'wb', buffering=0)
+    hold.write(b'.')
+sys.exit(subprocess.call([sys.executable, '-c', CHILD] + sys.argv[1:]))

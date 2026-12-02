@@ -218,7 +218,11 @@ class Theory:
 
         # rules
         need(isinstance(th['rules'], list), 'bad_rules')
+        # A theory is a set of rules (Def. 17 sums over it): a rule written twice is one rule.
+        # Two rules are the same when their kind, variables with their types, head and set of
+        # body atoms are the same; rules that differ in the names of their variables are not.
         self.static_rules, self.causal_rules = [], []
+        distinct = set()
         for r in th['rules']:
             need(isinstance(r, dict) and set(r) == {'kind', 'vars', 'body', 'head'} and r['kind'] in ('static', 'causal'), 'bad_rules')
             vs = r['vars']
@@ -229,6 +233,10 @@ class Theory:
             head = self.rule_atom(r['head'], vs)
             need(self.kind[head[0]] == 'fluent', 'bad_rules', 'the head of a rule must be a fluent')
             need(len(set(body)) == len(body), 'bad_rules', 'repeated body atom')
+            same = (r['kind'], tuple(sorted(vs.items())), frozenset(body), head)
+            if same in distinct:
+                continue
+            distinct.add(same)
             (self.static_rules if r['kind'] == 'static' else self.causal_rules).append((dict(vs), body, head))
 
         self.cost = len(self.initial) + len(self.permanent) + sum(len(b) + 1 for _, b, _ in self.static_rules + self.causal_rules)
@@ -465,7 +473,7 @@ def strictly_united(th, state):
 
 def judge(task_json, truth_json, theory_json):
     v = {'format': 'ae-lab-verdict/1', 'task': None, 'valid': False, 'reason': None, 'detail': None,
-         'cost': None, 'correct': False, 'held_out': None, 'held_out_right': None,
+         'cost': None, 'cost_reported': None, 'correct': False, 'held_out': None, 'held_out_right': None,
          'steps_checked': 0, 'trace_repeats': None, 'spatial_unity_as_written': None,
          'determined': True, 'compatible': None}
     task = Task(task_json)          # a broken task is the lab's fault: let it raise
@@ -487,7 +495,7 @@ def judge(task_json, truth_json, theory_json):
     DEADLINE[0] = time.time() + MAX_SECONDS
     try:
         th = Theory(theory_json, task)
-        v['cost'] = th.cost
+        v['cost'], v['cost_reported'] = th.cost, th.reported_cost
         need(th.reported_cost == th.cost, 'cost_misreported', 'reported %d, computed %d' % (th.reported_cost, th.cost))
         # conceptual unity (Def. 13): every predicate of the theory is in some constraint
         constrained = set()
