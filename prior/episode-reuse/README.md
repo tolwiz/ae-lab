@@ -1,6 +1,6 @@
 # Reuse across episodes (E25), preliminary
 
-**Preliminary.** Reported, not re-run here. What has been checked so far: a second algorithm by the same author agrees on every answer under the all-theories criterion, and a third party checked the 28 no-reuse answers of one world. No independent review of the raw data. Per-world counts: `evidence.csv`.
+**Preliminary.** Re-run here: `code/reproduce.sh` recomputes every count below from the 16 stored worlds (2 December 2026: all matched, also when a second model ran it from a clean clone). The worlds are given, not drawn again. What had been checked before: a second algorithm by the same author agrees on every answer under the all-theories criterion, and a third party checked the 28 no-reuse answers of one world. No independent review of the raw data. Per-world counts: `evidence.csv`.
 
 **Question.** A world is reset to a new state and keeps its mechanisms. Does carrying over the hypotheses that survived the first episode let the learner predict more in the second?
 

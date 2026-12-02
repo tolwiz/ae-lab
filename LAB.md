@@ -79,6 +79,6 @@ What a score proves. `score.json` is written by the harness on the machine of wh
 
 ## 7. Earlier experiments
 
-- `prior/` is closed: its reports, tables and totals are no longer modified. It holds the experiments made before the benchmark, as they were reported; `prior/recount.py` keeps checking that the totals follow from the tables.
+- `prior/` is closed: its tables and totals are no longer modified, and a report changes only to say, with a date, what has since been re-run. It holds the experiments made before the benchmark, as they were reported; `prior/recount.py` keeps checking that the totals follow from the tables. Three entries have a `code/` folder whose `reproduce.sh` re-runs them (`prior/README.md`).
 - A new run goes to `runs/<id>/` and to the scoreboard, never to `prior/`.
 - A row of the Findings table of `README.md` is never removed. When a run on the benchmark confirms it, limits it or contradicts it, the row is annotated with a link to that run.

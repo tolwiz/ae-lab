@@ -8,16 +8,16 @@ The Apperception Engine ([Evans et al., "Making sense of sensory input", 2021](h
 
 ## Findings
 
-Exploratory, on separate samples: not mutually comparable, not re-run on the benchmark. Each row links to its `prior/` folder: a short report, per-case data, digests of the non-public source reports; `prior/recount.py` recomputes the totals. The code that generated the data is not released yet.
+Exploratory, on separate samples: not mutually comparable, not re-run on the benchmark. Each row links to its `prior/` folder: a short report, per-case data, digests of the non-public sources; `prior/recount.py` recomputes the totals. Rows marked *code*: `code/reproduce.sh` re-runs them.
 
 | Finding | Evidence | Limits |
 |---|---|---|
 | [Predicting only where all cheapest theories agree](prior/determinacy-check/) | 138 predictions: 4 wrong; with the check 2 wrong, 21 withheld | 14 small tasks; 4.4x the CPU |
 | [Joining separately solved parts](prior/modular-search/) | 188 joined theories accepted by the original program; a cheaper one for 15 of 18 | Supplied link; no minimum certified |
-| [Updating instead of recomputing](prior/incremental-revision/) | 3,282 of 3,288 paired answers identical; same CPU | Not Evans's engine |
-| [Profile of the original engine](prior/engine-profile/) | 7.86 of 10.57 s before search starts | One task, one configuration |
+| [Updating instead of recomputing](prior/incremental-revision/) | 3,282 of 3,288 paired answers identical; same CPU ([code](prior/incremental-revision/code/)) | Not Evans's engine |
+| [Profile of the original engine](prior/engine-profile/) | 7.86 of 10.57 s before search starts ([code](prior/engine-profile/code/)) | One task, one configuration |
 
-Preliminary, not independently reviewed: [reuse across episodes](prior/episode-reuse/), 346 predictions against 225, none wrong, 16 worlds.
+Preliminary, not independently reviewed: [reuse across episodes](prior/episode-reuse/), 346 predictions against 225, none wrong, 16 worlds ([code](prior/episode-reuse/code/)).
 
 Also tried: [REGISTRY.md](REGISTRY.md).
 
@@ -38,7 +38,7 @@ The system:
 
 Version 4, frozen: Fidelity (40 of Evans's 356 prediction tasks; at the quick size a non-regression check on easy tasks), Scale (growing ECA), Stream (step by step), Reuse (shared rule). [LAB.md](LAB.md), [bench/](bench/README.md), [judge/](judge/FORMAT.md), [SCOREBOARD.md](SCOREBOARD.md).
 
-First row: Evans's engine at a pinned commit (`make baseline`), 20 to 300 CPU seconds per task. The benchmark measures what is obtained in seconds and minutes and does not repeat Evans's 4-hour evaluation. For that budget we report the prediction accuracies published in ["Evaluating the Apperception Engine"](https://arxiv.org/abs/2007.05367), not re-run here: ECA 97.3%, rhythm and music 73.3%, Seek Whence 76.7%, binding 85.0%, occlusion 90.0%.
+First row: Evans's engine at a pinned commit (`make baseline`), 20 to 300 CPU seconds per task. The benchmark measures what is obtained in seconds and minutes, not Evans's 4-hour evaluation. For that budget we report the prediction accuracies published in ["Evaluating the Apperception Engine"](https://arxiv.org/abs/2007.05367), not re-run here: ECA 97.3%, rhythm and music 73.3%, Seek Whence 76.7%, binding 85.0%, occlusion 90.0%.
 
 ## Status
 
@@ -46,7 +46,7 @@ Version 2: quick-size baseline ([notes](runs/baseline/NOTES.md)), nearly all sol
 
 ## Licence
 
-MIT ([LICENSE](LICENSE)). Evans's engine (Apache-2.0) is fetched, not included.
+MIT ([LICENSE](LICENSE)). Evans's engine (Apache-2.0) is fetched; [six statements](baseline/README.md#upstream-material) of it are included.
 
 ## How this work is produced
 

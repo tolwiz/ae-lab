@@ -1,6 +1,6 @@
 # Updating one step at a time against recomputing (E23, E24)
 
-Reported, not re-run here. A second model re-derived the comparison from the raw records. Tables: `evidence_short_cases.csv`, `evidence_long_histories.csv`.
+Re-run here: `code/reproduce.sh` recomputes every count below from the stored cases (2 December 2026: all matched, also when a second model ran it from a clean clone). The cases are given: their draw and the cost filter are not repeated. The CPU times below are those of the original run; in the second model's re-run, made alongside other jobs, they were 1,178.1 s against 1,180.6 s on the short cases and 103.9 s against 102.8 s on the long histories, so the small advantage on the long histories did not repeat. Before that, a second model had re-derived the comparison from the raw records. Tables: `evidence_short_cases.csv`, `evidence_long_histories.csv`.
 
 **Question.** If a learner keeps its state and absorbs one time step of observations at a time, does it give the same answers as recomputing from the full history, and is it cheaper?
 
