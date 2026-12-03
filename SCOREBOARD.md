@@ -14,15 +14,18 @@ Benchmark version 4, development seeds. The quick size has been run on all four 
 
 ## fidelity/quick
 
-40 tasks, 20 CPU seconds and 4096 MiB per task, development seeds. Borderline: `fidelity/eca/predict_17_b5_t14`, `fidelity/eca/predict_187_b5_t14`, `fidelity/occlusion/input_occlusion_w4` (see the last section).
+40 tasks, 20 CPU seconds and 4096 MiB per task, development seeds. The Budget column gives the scale applied to the CPU budget and the CPU seconds per task that result. Borderline: `fidelity/eca/predict_17_b5_t14`, `fidelity/eca/predict_187_b5_t14`, `fidelity/occlusion/input_occlusion_w4` (see the last section).
 
-| Run | Solved | Solved, Def. 12 as written | Wrong prediction | Invalid theory | Timeout | Memory | No theory | Valid, no cycle seen | CPU s | Peak memory MiB | Commit | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| baseline | 28 of 40 | 0 of 28 | 2 | 0 | 10 | 0 | 0 | 0 | 683 | 2807 | `92ea089c60ce` | borderline: predict_17_b5_t14 wrong prediction, predict_187_b5_t14 timeout, input_occlusion_w4 wrong prediction |
-| family-theory-template | 28 of 40 | 0 of 28 | 1 | 0 | 11 | 0 | 0 | 0 | 683 | 1955 | `56d3ebee185b` | borderline: predict_17_b5_t14 timeout, predict_187_b5_t14 timeout, input_occlusion_w4 solved |
-| keep-and-skip | 29 of 40 | 1 of 29 | 2 | 0 | 9 | 0 | 0 | 0 | 684 | 2806 | `42c664454332` | borderline: predict_17_b5_t14 wrong prediction, predict_187_b5_t14 solved, input_occlusion_w4 wrong prediction |
-| keep-theory | 29 of 40 | 1 of 29 | 2 | 0 | 9 | 0 | 0 | 0 | 683 | 2675 | `42c664454332` | borderline: predict_17_b5_t14 wrong prediction, predict_187_b5_t14 solved, input_occlusion_w4 wrong prediction |
-| skip-templates | 28 of 40 | 0 of 28 | 1 | 0 | 11 | 0 | 0 | 0 | 684 | 2672 | `42c664454332` | borderline: predict_17_b5_t14 timeout, predict_187_b5_t14 timeout, input_occlusion_w4 wrong prediction |
+| Run | Budget | Solved | Solved, Def. 12 as written | Wrong prediction | Invalid theory | Timeout | Memory | No theory | Valid, no cycle seen | CPU s | Peak memory MiB | Commit | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | x1 (20 s) | 28 of 40 | 0 of 28 | 2 | 0 | 10 | 0 | 0 | 0 | 683 | 2807 | `92ea089c60ce` | borderline: predict_17_b5_t14 wrong prediction, predict_187_b5_t14 timeout, input_occlusion_w4 wrong prediction |
+| baseline-half | x0.5 (10 s) | 17 of 40 | 0 of 17 | 1 | 0 | 22 | 0 | 0 | 0 | 276 | 1255 | `94f56c2bad05` | borderline: predict_17_b5_t14 timeout, predict_187_b5_t14 timeout, input_occlusion_w4 timeout |
+| family-theory-template | x1 (20 s) | 28 of 40 | 0 of 28 | 1 | 0 | 11 | 0 | 0 | 0 | 683 | 1955 | `56d3ebee185b` | borderline: predict_17_b5_t14 timeout, predict_187_b5_t14 timeout, input_occlusion_w4 solved |
+| first-valid | x1 (20 s) | 27 of 40 | 0 of 27 | 2 | 0 | 11 | 0 | 0 | 0 | 336 | 2725 | `94f56c2bad05` | borderline: predict_17_b5_t14 timeout, predict_187_b5_t14 timeout, input_occlusion_w4 wrong prediction |
+| first-valid | x0.5 (10 s) | 16 of 40 | 0 of 16 | 1 | 0 | 23 | 0 | 0 | 0 | 195 | 1265 | `94f56c2bad05` | borderline: predict_17_b5_t14 timeout, predict_187_b5_t14 timeout, input_occlusion_w4 timeout |
+| keep-and-skip | x1 (20 s) | 29 of 40 | 1 of 29 | 2 | 0 | 9 | 0 | 0 | 0 | 684 | 2806 | `42c664454332` | borderline: predict_17_b5_t14 wrong prediction, predict_187_b5_t14 solved, input_occlusion_w4 wrong prediction |
+| keep-theory | x1 (20 s) | 29 of 40 | 1 of 29 | 2 | 0 | 9 | 0 | 0 | 0 | 683 | 2675 | `42c664454332` | borderline: predict_17_b5_t14 wrong prediction, predict_187_b5_t14 solved, input_occlusion_w4 wrong prediction |
+| skip-templates | x1 (20 s) | 28 of 40 | 0 of 28 | 1 | 0 | 11 | 0 | 0 | 0 | 684 | 2672 | `42c664454332` | borderline: predict_17_b5_t14 timeout, predict_187_b5_t14 timeout, input_occlusion_w4 wrong prediction |
 
 ## scale/quick
 
@@ -39,6 +42,11 @@ Benchmark version 4, development seeds. The quick size has been run on all four 
 | Run | Budget | Solved | Solved, Def. 12 as written | Wrong prediction | Invalid theory | Timeout | Memory | No theory | Not determined: a row that can follow | Not determined: no theory | Not determined: other | Valid, no cycle seen | CPU s | Peak memory MiB | Commit | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | baseline | x1 (20 s) | 16 of 26 | 15 of 16 | 8 | 0 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 440 | 158 | `92ea089c60ce` |  |
+| baseline-half | x0.5 (10 s) | 9 of 26 | 9 of 9 | 6 | 0 | 11 | 0 | 0 | 0 | 0 | 2 | 0 | 177 | 128 | `94f56c2bad05` |  |
+| first-valid | x1 (20 s) | 17 of 26 | 17 of 17 | 6 | 1 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 144 | 153 | `94f56c2bad05` |  |
+| first-valid | x0.5 (10 s) | 10 of 26 | 10 of 10 | 4 | 1 | 11 | 0 | 0 | 0 | 0 | 2 | 0 | 88 | 134 | `94f56c2bad05` |  |
+| first-valid-keep | x1 (20 s) | 19 of 26 | 19 of 19 | 5 | 1 | 1 | 0 | 0 | 0 | 0 | 2 | 0 | 53 | 130 | `94f56c2bad05` |  |
+| first-valid-keep | x0.5 (10 s) | 10 of 26 | 10 of 10 | 4 | 1 | 11 | 0 | 0 | 0 | 0 | 2 | 0 | 80 | 129 | `94f56c2bad05` |  |
 | keep-and-skip | x1 (20 s) | 17 of 26 | 16 of 17 | 8 | 0 | 1 | 0 | 0 | 0 | 0 | 2 | 0 | 246 | 140 | `42c664454332` |  |
 | keep-and-skip | x0.5 (10 s) | 16 of 26 | 15 of 16 | 8 | 0 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 101 | 143 | `42c664454332` |  |
 | keep-theory | x1 (20 s) | 18 of 26 | 18 of 18 | 7 | 0 | 1 | 0 | 0 | 0 | 0 | 2 | 0 | 230 | 130 | `42c664454332` |  |
@@ -55,8 +63,11 @@ Benchmark version 4, development seeds. The quick size has been run on all four 
 | Run | Budget | Targets solved | Sources solved | Solved, Def. 12 as written | Wrong prediction | Invalid theory | Timeout | Memory | No theory | Valid, no cycle seen | CPU s | Peak memory MiB | Commit | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | baseline | x1 (20 s) | 12 of 18 | 8 of 12 | 20 of 20 | 0 | 0 | 10 | 0 | 0 | 0 | 449 | 144 | `92ea089c60ce` |  |
+| baseline-half | x0.5 (10 s) | 12 of 18 | 8 of 12 | 20 of 20 | 0 | 0 | 10 | 0 | 0 | 0 | 190 | 137 | `94f56c2bad05` |  |
 | family-theory-template | x1 (20 s) | 12 of 18 | 8 of 12 | 20 of 20 | 0 | 0 | 10 | 0 | 0 | 0 | 322 | 143 | `56d3ebee185b` |  |
 | family-theory-template | x0.5 (10 s) | 12 of 18 | 8 of 12 | 20 of 20 | 0 | 0 | 10 | 0 | 0 | 0 | 129 | 122 | `56d3ebee185b` |  |
+| first-valid | x1 (20 s) | 12 of 18 | 8 of 12 | 20 of 20 | 0 | 0 | 10 | 0 | 0 | 0 | 186 | 144 | `94f56c2bad05` |  |
+| first-valid | x0.5 (10 s) | 12 of 18 | 8 of 12 | 20 of 20 | 0 | 0 | 10 | 0 | 0 | 0 | 86 | 123 | `94f56c2bad05` |  |
 
 ## fidelity/full
 

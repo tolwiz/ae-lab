@@ -1,0 +1,212 @@
+{
+ "constraints": [
+  {
+   "xor": [
+    "p_p1",
+    "p_p2"
+   ]
+  },
+  {
+   "exists_unique": "c_letter"
+  },
+  {
+   "exists_unique": "c_part_s"
+  },
+  {
+   "exists_unique": "c_x"
+  },
+  {
+   "exists_unique": "c_y"
+  },
+  {
+   "exists_unique": "p_part_c"
+  },
+  {
+   "exists_unique": "p_r"
+  }
+ ],
+ "cost": 16,
+ "format": "ae-lab-theory/1",
+ "initial": [
+  [
+   "c_letter",
+   "obj_sensor",
+   "obj_letter_f"
+  ],
+  [
+   "c_part_s",
+   "obj_sensor",
+   "obj_gen_1"
+  ],
+  [
+   "c_x",
+   "obj_sensor",
+   "obj_letter_a"
+  ],
+  [
+   "c_y",
+   "obj_gen_1",
+   "obj_letter_f"
+  ]
+ ],
+ "note": "upstream calls its own answer: correct",
+ "objects": {
+  "obj_gen_1": "t_cell",
+  "obj_grid": "t_grid",
+  "obj_sensor": "t_sensor"
+ },
+ "permanent": [
+  [
+   "p_p1",
+   "obj_gen_1"
+  ],
+  [
+   "p_part_c",
+   "obj_gen_1",
+   "obj_grid"
+  ],
+  [
+   "p_r",
+   "obj_gen_1",
+   "obj_gen_1"
+  ]
+ ],
+ "predicates": {
+  "c_letter": {
+   "args": [
+    "t_sensor",
+    "t_letter"
+   ],
+   "kind": "fluent"
+  },
+  "c_part_s": {
+   "args": [
+    "t_sensor",
+    "t_cell"
+   ],
+   "kind": "fluent"
+  },
+  "c_x": {
+   "args": [
+    "t_sensor",
+    "t_letter"
+   ],
+   "kind": "fluent"
+  },
+  "c_y": {
+   "args": [
+    "t_cell",
+    "t_letter"
+   ],
+   "kind": "fluent"
+  },
+  "p_p1": {
+   "args": [
+    "t_cell"
+   ],
+   "kind": "permanent"
+  },
+  "p_p2": {
+   "args": [
+    "t_cell"
+   ],
+   "kind": "permanent"
+  },
+  "p_part_c": {
+   "args": [
+    "t_cell",
+    "t_grid"
+   ],
+   "kind": "permanent"
+  },
+  "p_r": {
+   "args": [
+    "t_cell",
+    "t_cell"
+   ],
+   "kind": "permanent"
+  }
+ },
+ "rules": [
+  {
+   "body": [
+    [
+     "p_less",
+     "var_l",
+     "var_l2"
+    ],
+    [
+     "c_letter",
+     "var_s",
+     "var_l"
+    ],
+    [
+     "c_y",
+     "var_c",
+     "var_l2"
+    ]
+   ],
+   "head": [
+    "c_x",
+    "var_s",
+    "var_l2"
+   ],
+   "kind": "static",
+   "vars": {
+    "var_c": "t_cell",
+    "var_l": "t_letter",
+    "var_l2": "t_letter",
+    "var_s": "t_sensor"
+   }
+  },
+  {
+   "body": [
+    [
+     "c_x",
+     "var_s",
+     "var_l"
+    ]
+   ],
+   "head": [
+    "c_letter",
+    "var_s",
+    "var_l"
+   ],
+   "kind": "causal",
+   "vars": {
+    "var_l": "t_letter",
+    "var_s": "t_sensor"
+   }
+  },
+  {
+   "body": [
+    [
+     "p_succ",
+     "var_l",
+     "var_l2"
+    ],
+    [
+     "c_letter",
+     "var_s",
+     "var_l"
+    ]
+   ],
+   "head": [
+    "c_x",
+    "var_s",
+    "var_l2"
+   ],
+   "kind": "causal",
+   "vars": {
+    "var_l": "t_letter",
+    "var_l2": "t_letter",
+    "var_s": "t_sensor"
+   }
+  }
+ ],
+ "types": {
+  "t_cell": "object",
+  "t_grid": "object",
+  "t_sensor": "object"
+ }
+}

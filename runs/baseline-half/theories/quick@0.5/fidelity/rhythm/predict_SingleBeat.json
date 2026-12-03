@@ -1,0 +1,427 @@
+{
+ "constraints": [
+  {
+   "xor": [
+    "c_q1",
+    "c_q2",
+    "c_q3",
+    "c_q4"
+   ]
+  },
+  {
+   "exists_unique": "c_loudness"
+  },
+  {
+   "exists_unique": "c_val"
+  }
+ ],
+ "cost": 54,
+ "format": "ae-lab-theory/1",
+ "initial": [
+  [
+   "c_loudness",
+   "obj_sensor_bass_drum",
+   "obj_loudness_3"
+  ],
+  [
+   "c_loudness",
+   "obj_sensor_hi_hat",
+   "obj_loudness_0"
+  ],
+  [
+   "c_loudness",
+   "obj_sensor_snare_drum",
+   "obj_loudness_0"
+  ],
+  [
+   "c_q2",
+   "obj_sensor_bass_drum"
+  ],
+  [
+   "c_q2",
+   "obj_sensor_hi_hat"
+  ],
+  [
+   "c_q2",
+   "obj_sensor_snare_drum"
+  ]
+ ],
+ "note": "upstream calls its own answer: correct; 1 of the 12 rules of the answer repeat another one and are left out",
+ "objects": {
+  "obj_grid": "t_grid",
+  "obj_sensor_bass_drum": "t_sensor",
+  "obj_sensor_hi_hat": "t_sensor",
+  "obj_sensor_snare_drum": "t_sensor"
+ },
+ "permanent": [],
+ "predicates": {
+  "c_loudness": {
+   "args": [
+    "t_sensor",
+    "t_loudness"
+   ],
+   "kind": "fluent"
+  },
+  "c_q1": {
+   "args": [
+    "t_sensor"
+   ],
+   "kind": "fluent"
+  },
+  "c_q2": {
+   "args": [
+    "t_sensor"
+   ],
+   "kind": "fluent"
+  },
+  "c_q3": {
+   "args": [
+    "t_sensor"
+   ],
+   "kind": "fluent"
+  },
+  "c_q4": {
+   "args": [
+    "t_sensor"
+   ],
+   "kind": "fluent"
+  },
+  "c_val": {
+   "args": [
+    "t_sensor",
+    "t_num"
+   ],
+   "kind": "fluent"
+  }
+ },
+ "rules": [
+  {
+   "body": [
+    [
+     "p_succ",
+     "var_l",
+     "var_l"
+    ],
+    [
+     "p_succ",
+     "var_l",
+     "var_l2"
+    ],
+    [
+     "p_succ",
+     "var_l2",
+     "var_l2"
+    ],
+    [
+     "p_min_loudness",
+     "var_l"
+    ],
+    [
+     "p_is_hi_hat",
+     "var_s"
+    ]
+   ],
+   "head": [
+    "c_loudness",
+    "var_s",
+    "var_l"
+   ],
+   "kind": "static",
+   "vars": {
+    "var_l": "t_loudness",
+    "var_l2": "t_loudness",
+    "var_s": "t_sensor"
+   }
+  },
+  {
+   "body": [
+    [
+     "p_succ",
+     "var_l",
+     "var_l2"
+    ],
+    [
+     "p_min_loudness",
+     "var_l"
+    ],
+    [
+     "c_loudness",
+     "var_s",
+     "var_l"
+    ]
+   ],
+   "head": [
+    "c_q4",
+    "var_s"
+   ],
+   "kind": "causal",
+   "vars": {
+    "var_l": "t_loudness",
+    "var_l2": "t_loudness",
+    "var_s": "t_sensor"
+   }
+  },
+  {
+   "body": [
+    [
+     "p_succ",
+     "var_l",
+     "var_l2"
+    ],
+    [
+     "p_succ",
+     "var_l2",
+     "var_l"
+    ],
+    [
+     "p_max_loudness",
+     "var_l"
+    ],
+    [
+     "c_q1",
+     "var_s"
+    ]
+   ],
+   "head": [
+    "c_loudness",
+    "var_s",
+    "var_l2"
+   ],
+   "kind": "causal",
+   "vars": {
+    "var_l": "t_loudness",
+    "var_l2": "t_loudness",
+    "var_s": "t_sensor"
+   }
+  },
+  {
+   "body": [
+    [
+     "p_succ",
+     "var_l",
+     "var_l2"
+    ],
+    [
+     "c_loudness",
+     "var_s",
+     "var_l2"
+    ]
+   ],
+   "head": [
+    "c_loudness",
+    "var_s",
+    "var_l"
+   ],
+   "kind": "causal",
+   "vars": {
+    "var_l": "t_loudness",
+    "var_l2": "t_loudness",
+    "var_s": "t_sensor"
+   }
+  },
+  {
+   "body": [
+    [
+     "p_min_loudness",
+     "var_l"
+    ],
+    [
+     "p_max_loudness",
+     "var_l"
+    ],
+    [
+     "p_max_loudness",
+     "var_l2"
+    ],
+    [
+     "c_q1",
+     "var_s"
+    ]
+   ],
+   "head": [
+    "c_loudness",
+    "var_s",
+    "var_l2"
+   ],
+   "kind": "static",
+   "vars": {
+    "var_l": "t_loudness",
+    "var_l2": "t_loudness",
+    "var_s": "t_sensor"
+   }
+  },
+  {
+   "body": [
+    [
+     "p_is_2",
+     "var_n"
+    ],
+    [
+     "p_is_3",
+     "var_n2"
+    ],
+    [
+     "c_q2",
+     "var_s"
+    ]
+   ],
+   "head": [
+    "c_val",
+    "var_s",
+    "var_n"
+   ],
+   "kind": "static",
+   "vars": {
+    "var_n": "t_num",
+    "var_n2": "t_num",
+    "var_s": "t_sensor"
+   }
+  },
+  {
+   "body": [
+    [
+     "p_is_0",
+     "var_n"
+    ],
+    [
+     "p_is_3",
+     "var_n2"
+    ],
+    [
+     "c_val",
+     "var_s",
+     "var_n"
+    ]
+   ],
+   "head": [
+    "c_q1",
+    "var_s"
+   ],
+   "kind": "static",
+   "vars": {
+    "var_n": "t_num",
+    "var_n2": "t_num",
+    "var_s": "t_sensor"
+   }
+  },
+  {
+   "body": [
+    [
+     "p_succ",
+     "var_l",
+     "var_l2"
+    ],
+    [
+     "p_min_loudness",
+     "var_l"
+    ],
+    [
+     "c_loudness",
+     "var_s",
+     "var_l2"
+    ]
+   ],
+   "head": [
+    "c_q2",
+    "var_s"
+   ],
+   "kind": "causal",
+   "vars": {
+    "var_l": "t_loudness",
+    "var_l2": "t_loudness",
+    "var_s": "t_sensor"
+   }
+  },
+  {
+   "body": [
+    [
+     "p_succ",
+     "var_l",
+     "var_l2"
+    ],
+    [
+     "p_is_bass_drum",
+     "var_s"
+    ],
+    [
+     "p_is_snare_drum",
+     "var_s"
+    ]
+   ],
+   "head": [
+    "c_loudness",
+    "var_s",
+    "var_l"
+   ],
+   "kind": "causal",
+   "vars": {
+    "var_l": "t_loudness",
+    "var_l2": "t_loudness",
+    "var_s": "t_sensor"
+   }
+  },
+  {
+   "body": [
+    [
+     "p_min_loudness",
+     "var_l"
+    ],
+    [
+     "p_max_loudness",
+     "var_l2"
+    ],
+    [
+     "p_is_bass_drum",
+     "var_s"
+    ],
+    [
+     "c_loudness",
+     "var_s",
+     "var_l"
+    ]
+   ],
+   "head": [
+    "c_loudness",
+    "var_s",
+    "var_l2"
+   ],
+   "kind": "causal",
+   "vars": {
+    "var_l": "t_loudness",
+    "var_l2": "t_loudness",
+    "var_s": "t_sensor"
+   }
+  },
+  {
+   "body": [
+    [
+     "p_is_0",
+     "var_n"
+    ],
+    [
+     "p_is_3",
+     "var_n2"
+    ],
+    [
+     "c_val",
+     "var_s",
+     "var_n"
+    ]
+   ],
+   "head": [
+    "c_q4",
+    "var_s"
+   ],
+   "kind": "causal",
+   "vars": {
+    "var_n": "t_num",
+    "var_n2": "t_num",
+    "var_s": "t_sensor"
+   }
+  }
+ ],
+ "types": {
+  "t_grid": "object",
+  "t_sensor": "object"
+ }
+}
