@@ -8,6 +8,8 @@ Nothing here is implemented. These changes are planned for version 5 of the benc
 - **The ring hidden from every solver.** Evans's engine is not given the ring: it must construct the one binary relation between cells that its template declares. Version 5 keeps the ring hidden from every solver, as it is from the baseline. In version 4 a step counts as determined when the elementary rules on the known ring give one next row; version 5 recomputes "determined" without assuming the ring known, over every elementary rule and every ring through the cells.
 - **Several families of worlds** in Scale and Stream, not only elementary automata, with one family kept for confirmation only.
 - **Explicit abstention**, counted apart from a missing theory.
+- **Reuse quick does not discriminate.** With half the budget the baseline solves the same 12 of 18 targets as with the full budget (`runs/baseline-half`); the 6 it misses are those of one family on which every run so far times out. Version 5 needs quick families on which half the budget costs the baseline targets.
+- **Unity on the steps shown, unity on the trace.** Evans's engine imposes static and spatial unity only on the steps a task shows; the judge, as the paper asks, checks them on every state of the trace, until a state repeats or 256 steps later (`judge/FORMAT.md`). A theory the engine accepts can therefore fail the judge: `runs/first-valid` handed in one whose trace breaks static unity at step 8 of a task that shows 4. Open for version 5: whether the baseline's wrapper checks the rest of the trace before handing a theory in, or the difference is only documented.
 
 ## Scoreboard
 
