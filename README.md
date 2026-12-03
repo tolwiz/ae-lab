@@ -42,7 +42,7 @@ First row: Evans's engine at a pinned commit (`make baseline`), 20 to 300 CPU se
 
 ## Status
 
-Version 2: quick-size baseline ([notes](runs/baseline/NOTES.md)), nearly all solved Fidelity tasks failing Def. 12 as written; full-size Fidelity only (31/40). Version 4 (harness fix): pending. Missing: held-out seeds, other systems.
+[Baseline](runs/baseline/NOTES.md), single runs, quick/full: Fidelity 28/40, 31/40 (nearly all failing Def. 12 as written); Scale rung 1, 2; Stream 16/26, 25/96; Reuse targets 12/18, 75/144. Missing: held-out seeds, other systems.
 
 ## Licence
 

@@ -10,21 +10,71 @@ On the stream track a step is scored only when the rows given so far determine t
 
 ## Status of the baseline
 
-Benchmark version 4, development seeds. The quick size has not been run yet. The full size has not been run yet.
+Benchmark version 4, development seeds. The quick size has been run on all four tracks. The full size has been run on all four tracks.
 
-No run on benchmark version 4 yet.
+## fidelity/quick
 
-## Earlier benchmark versions
+40 tasks, 20 CPU seconds and 4096 MiB per task, development seeds. Borderline: `fidelity/eca/predict_17_b5_t14`, `fidelity/eca/predict_187_b5_t14`, `fidelity/occlusion/input_occlusion_w4` (see the last section).
 
-Scores produced with an earlier version of the benchmark or of the judge. They are not comparable with the tables above.
+| Run | Solved | Solved, Def. 12 as written | Wrong prediction | Invalid theory | Timeout | Memory | No theory | Valid, no cycle seen | CPU s | Peak memory MiB | Commit | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | 28 of 40 | 0 of 28 | 2 | 0 | 10 | 0 | 0 | 0 | 683 | 2807 | `92ea089c60ce` | borderline: predict_17_b5_t14 wrong prediction, predict_187_b5_t14 timeout, input_occlusion_w4 wrong prediction |
 
-| Run | Track | Version | Solved | Wrong prediction | Invalid theory | Timeout | Memory | No theory | CPU s | Commit |
-|---|---|---|---|---|---|---|---|---|---|---|
-| baseline | fidelity/quick | 2 | 29 of 40 | 2 | 0 | 9 | 0 | 0 | 683 | `e0afd177e543` |
-| baseline | scale/quick | 2 | 5 of 12 | 0 | 0 | 7 | 0 | 0 | 311 | `e0afd177e543` |
-| baseline | stream/quick | 2 | 16 of 26 | 8 | 0 | 2 | 0 | 0 | 441 | `e0afd177e543` |
-| baseline | reuse/quick | 2 | 20 of 30 | 0 | 0 | 10 | 0 | 0 | 449 | `e0afd177e543` |
-| baseline | fidelity/full | 2 | 31 of 40 | 1 | 0 | 7 | 0 | 1 | 11088 | `36ac45a45304` |
+## scale/quick
+
+12 tasks, 30 CPU seconds and 4096 MiB per task, development seeds. Borderline: `scale/rung04-791708` (see the last section).
+
+| Run | Solved | Solved, Def. 12 as written | Wrong prediction | Invalid theory | Timeout | Memory | No theory | Valid, no cycle seen | CPU s | Peak memory MiB | Highest rung fully solved | Commit | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | 5 of 12 | 4 of 5 | 0 | 0 | 7 | 0 | 0 | 0 | 311 | 2216 | 1 | `92ea089c60ce` | borderline: rung04-791708 solved |
+
+## stream/quick
+
+28 tasks, 20 CPU seconds and 4096 MiB per task, development seeds. 26 steps are scored; on the other 2 the next row is not determined.
+
+| Run | Solved | Solved, Def. 12 as written | Wrong prediction | Invalid theory | Timeout | Memory | No theory | Not determined: a row that can follow | Not determined: no theory | Not determined: other | Valid, no cycle seen | CPU s | Peak memory MiB | Commit | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | 16 of 26 | 15 of 16 | 8 | 0 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 440 | 158 | `92ea089c60ce` |  |
+
+## reuse/quick
+
+30 tasks, 20 CPU seconds and 4096 MiB per task, development seeds.
+
+| Run | Targets solved | Sources solved | Solved, Def. 12 as written | Wrong prediction | Invalid theory | Timeout | Memory | No theory | Valid, no cycle seen | CPU s | Peak memory MiB | Commit | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | 12 of 18 | 8 of 12 | 20 of 20 | 0 | 0 | 10 | 0 | 0 | 0 | 449 | 144 | `92ea089c60ce` |  |
+
+## fidelity/full
+
+40 tasks, 300 CPU seconds and 4096 MiB per task, development seeds.
+
+| Run | Solved | Solved, Def. 12 as written | Wrong prediction | Invalid theory | Timeout | Memory | No theory | Valid, no cycle seen | CPU s | Peak memory MiB | Commit | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | 31 of 40 | 1 of 31 | 1 | 0 | 7 | 0 | 1 | 0 | 11089 | 3776 | `92ea089c60ce` |  |
+
+## scale/full
+
+20 tasks, 300 CPU seconds and 4096 MiB per task, development seeds.
+
+| Run | Solved | Solved, Def. 12 as written | Wrong prediction | Invalid theory | Timeout | Memory | No theory | Valid, no cycle seen | CPU s | Peak memory MiB | Highest rung fully solved | Commit | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | 6 of 20 | 6 of 6 | 0 | 0 | 4 | 10 | 0 | 0 | 2944 | 4124 | 2 | `92ea089c60ce` |  |
+
+## stream/full
+
+96 tasks, 60 CPU seconds and 4096 MiB per task, development seeds.
+
+| Run | Solved | Solved, Def. 12 as written | Wrong prediction | Invalid theory | Timeout | Memory | No theory | Valid, no cycle seen | CPU s | Peak memory MiB | Commit | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | 25 of 96 | 22 of 25 | 17 | 0 | 54 | 0 | 0 | 0 | 4996 | 608 | `92ea089c60ce` |  |
+
+## reuse/full
+
+240 tasks, 60 CPU seconds and 4096 MiB per task, development seeds.
+
+| Run | Targets solved | Sources solved | Solved, Def. 12 as written | Wrong prediction | Invalid theory | Timeout | Memory | No theory | Valid, no cycle seen | CPU s | Peak memory MiB | Commit | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | 75 of 144 | 42 of 96 | 97 of 117 | 1 | 0 | 122 | 0 | 0 | 0 | 12377 | 399 | `92ea089c60ce` |  |
 
 ## Borderline tasks
 

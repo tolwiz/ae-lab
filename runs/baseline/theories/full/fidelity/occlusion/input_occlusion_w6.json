@@ -18,7 +18,7 @@
    "exists_unique": "c_in"
   }
  ],
- "cost": 37,
+ "cost": 35,
  "format": "ae-lab-theory/1",
  "initial": [
   [
@@ -49,7 +49,7 @@
    "obj_m3"
   ]
  ],
- "note": "upstream calls its own answer: correct",
+ "note": "upstream calls its own answer: correct; 1 of the 8 rules of the answer repeat another one and are left out",
  "objects": {
   "obj_c1": "t_cell",
   "obj_c10": "t_cell",
@@ -283,22 +283,6 @@
    "vars": {
     "var_c1": "t_cell",
     "var_c2": "t_cell",
-    "var_x": "t_mover"
-   }
-  },
-  {
-   "body": [
-    [
-     "c_s1",
-     "var_x"
-    ]
-   ],
-   "head": [
-    "c_s3",
-    "var_x"
-   ],
-   "kind": "causal",
-   "vars": {
     "var_x": "t_mover"
    }
   },
