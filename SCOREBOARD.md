@@ -19,6 +19,7 @@ Benchmark version 4, development seeds. The quick size has been run on all four 
 | Run | Solved | Solved, Def. 12 as written | Wrong prediction | Invalid theory | Timeout | Memory | No theory | Valid, no cycle seen | CPU s | Peak memory MiB | Commit | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | baseline | 28 of 40 | 0 of 28 | 2 | 0 | 10 | 0 | 0 | 0 | 683 | 2807 | `92ea089c60ce` | borderline: predict_17_b5_t14 wrong prediction, predict_187_b5_t14 timeout, input_occlusion_w4 wrong prediction |
+| family-theory-template | 28 of 40 | 0 of 28 | 1 | 0 | 11 | 0 | 0 | 0 | 683 | 1955 | `56d3ebee185b` | borderline: predict_17_b5_t14 timeout, predict_187_b5_t14 timeout, input_occlusion_w4 solved |
 | keep-and-skip | 29 of 40 | 1 of 29 | 2 | 0 | 9 | 0 | 0 | 0 | 684 | 2806 | `42c664454332` | borderline: predict_17_b5_t14 wrong prediction, predict_187_b5_t14 solved, input_occlusion_w4 wrong prediction |
 | keep-theory | 29 of 40 | 1 of 29 | 2 | 0 | 9 | 0 | 0 | 0 | 683 | 2675 | `42c664454332` | borderline: predict_17_b5_t14 wrong prediction, predict_187_b5_t14 solved, input_occlusion_w4 wrong prediction |
 | skip-templates | 28 of 40 | 0 of 28 | 1 | 0 | 11 | 0 | 0 | 0 | 684 | 2672 | `42c664454332` | borderline: predict_17_b5_t14 timeout, predict_187_b5_t14 timeout, input_occlusion_w4 wrong prediction |
@@ -49,11 +50,13 @@ Benchmark version 4, development seeds. The quick size has been run on all four 
 
 ## reuse/quick
 
-30 tasks, 20 CPU seconds and 4096 MiB per task, development seeds.
+30 tasks, 20 CPU seconds and 4096 MiB per task, development seeds. The Budget column gives the scale applied to the CPU budget and the CPU seconds per task that result.
 
-| Run | Targets solved | Sources solved | Solved, Def. 12 as written | Wrong prediction | Invalid theory | Timeout | Memory | No theory | Valid, no cycle seen | CPU s | Peak memory MiB | Commit | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| baseline | 12 of 18 | 8 of 12 | 20 of 20 | 0 | 0 | 10 | 0 | 0 | 0 | 449 | 144 | `92ea089c60ce` |  |
+| Run | Budget | Targets solved | Sources solved | Solved, Def. 12 as written | Wrong prediction | Invalid theory | Timeout | Memory | No theory | Valid, no cycle seen | CPU s | Peak memory MiB | Commit | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | x1 (20 s) | 12 of 18 | 8 of 12 | 20 of 20 | 0 | 0 | 10 | 0 | 0 | 0 | 449 | 144 | `92ea089c60ce` |  |
+| family-theory-template | x1 (20 s) | 12 of 18 | 8 of 12 | 20 of 20 | 0 | 0 | 10 | 0 | 0 | 0 | 322 | 143 | `56d3ebee185b` |  |
+| family-theory-template | x0.5 (10 s) | 12 of 18 | 8 of 12 | 20 of 20 | 0 | 0 | 10 | 0 | 0 | 0 | 129 | 122 | `56d3ebee185b` |  |
 
 ## fidelity/full
 
