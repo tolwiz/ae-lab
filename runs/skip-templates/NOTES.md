@@ -1,0 +1,1 @@
+Variant B of the run keep-theory (search at every step, skipping the templates exhausted at an earlier step of the same world). Results, limits and the kill criterion: [runs/keep-theory/NOTES.md](../keep-theory/NOTES.md).

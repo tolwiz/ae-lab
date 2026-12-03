@@ -1,0 +1,1 @@
+Variant C of the run keep-theory (keep the previous theory while it explains the task; otherwise search, skipping the templates exhausted at an earlier step). Results and limits: [runs/keep-theory/NOTES.md](../keep-theory/NOTES.md).

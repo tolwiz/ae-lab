@@ -19,6 +19,9 @@ Benchmark version 4, development seeds. The quick size has been run on all four 
 | Run | Solved | Solved, Def. 12 as written | Wrong prediction | Invalid theory | Timeout | Memory | No theory | Valid, no cycle seen | CPU s | Peak memory MiB | Commit | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | baseline | 28 of 40 | 0 of 28 | 2 | 0 | 10 | 0 | 0 | 0 | 683 | 2807 | `92ea089c60ce` | borderline: predict_17_b5_t14 wrong prediction, predict_187_b5_t14 timeout, input_occlusion_w4 wrong prediction |
+| keep-and-skip | 29 of 40 | 1 of 29 | 2 | 0 | 9 | 0 | 0 | 0 | 684 | 2806 | `42c664454332` | borderline: predict_17_b5_t14 wrong prediction, predict_187_b5_t14 solved, input_occlusion_w4 wrong prediction |
+| keep-theory | 29 of 40 | 1 of 29 | 2 | 0 | 9 | 0 | 0 | 0 | 683 | 2675 | `42c664454332` | borderline: predict_17_b5_t14 wrong prediction, predict_187_b5_t14 solved, input_occlusion_w4 wrong prediction |
+| skip-templates | 28 of 40 | 0 of 28 | 1 | 0 | 11 | 0 | 0 | 0 | 684 | 2672 | `42c664454332` | borderline: predict_17_b5_t14 timeout, predict_187_b5_t14 timeout, input_occlusion_w4 wrong prediction |
 
 ## scale/quick
 
@@ -35,8 +38,14 @@ Benchmark version 4, development seeds. The quick size has been run on all four 
 | Run | Budget | Solved | Solved, Def. 12 as written | Wrong prediction | Invalid theory | Timeout | Memory | No theory | Not determined: a row that can follow | Not determined: no theory | Not determined: other | Valid, no cycle seen | CPU s | Peak memory MiB | Commit | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | baseline | x1 (20 s) | 16 of 26 | 15 of 16 | 8 | 0 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 440 | 158 | `92ea089c60ce` |  |
+| keep-and-skip | x1 (20 s) | 17 of 26 | 16 of 17 | 8 | 0 | 1 | 0 | 0 | 0 | 0 | 2 | 0 | 246 | 140 | `42c664454332` |  |
+| keep-and-skip | x0.5 (10 s) | 16 of 26 | 15 of 16 | 8 | 0 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 101 | 143 | `42c664454332` |  |
+| keep-theory | x1 (20 s) | 18 of 26 | 18 of 18 | 7 | 0 | 1 | 0 | 0 | 0 | 0 | 2 | 0 | 230 | 130 | `42c664454332` |  |
+| keep-theory | x0.5 (10 s) | 9 of 26 | 9 of 9 | 6 | 0 | 11 | 0 | 0 | 0 | 0 | 2 | 0 | 134 | 130 | `42c664454332` |  |
 | learner-stream | x1 (20 s) | 9 of 26 | 9 of 9 | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 4 | 23 | `0f1adc102c07` |  |
 | learner-stream | x0.5 (10 s) | 9 of 26 | 9 of 9 | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 4 | 23 | `0f1adc102c07` |  |
+| skip-templates | x1 (20 s) | 16 of 26 | 15 of 16 | 8 | 0 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 459 | 158 | `42c664454332` |  |
+| skip-templates | x0.5 (10 s) | 15 of 26 | 14 of 15 | 8 | 0 | 3 | 0 | 0 | 0 | 0 | 2 | 0 | 177 | 159 | `42c664454332` |  |
 
 ## reuse/quick
 

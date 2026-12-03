@@ -1,0 +1,176 @@
+{
+ "constraints": [
+  {
+   "xor": [
+    "c_off",
+    "c_on"
+   ]
+  },
+  {
+   "exists_unique": "p_r"
+  }
+ ],
+ "cost": 24,
+ "format": "ae-lab-theory/1",
+ "initial": [
+  [
+   "c_off",
+   "obj_cell_1"
+  ],
+  [
+   "c_off",
+   "obj_cell_10"
+  ],
+  [
+   "c_off",
+   "obj_cell_11"
+  ],
+  [
+   "c_off",
+   "obj_cell_2"
+  ],
+  [
+   "c_off",
+   "obj_cell_3"
+  ],
+  [
+   "c_off",
+   "obj_cell_4"
+  ],
+  [
+   "c_off",
+   "obj_cell_5"
+  ],
+  [
+   "c_off",
+   "obj_cell_7"
+  ],
+  [
+   "c_off",
+   "obj_cell_8"
+  ],
+  [
+   "c_off",
+   "obj_cell_9"
+  ],
+  [
+   "c_on",
+   "obj_cell_6"
+  ]
+ ],
+ "note": "keep-theory keep: searched, templates skipped [], exhausted at this step [0]; upstream calls its own answer: correct",
+ "objects": {
+  "obj_cell_1": "t_sensor",
+  "obj_cell_10": "t_sensor",
+  "obj_cell_11": "t_sensor",
+  "obj_cell_2": "t_sensor",
+  "obj_cell_3": "t_sensor",
+  "obj_cell_4": "t_sensor",
+  "obj_cell_5": "t_sensor",
+  "obj_cell_6": "t_sensor",
+  "obj_cell_7": "t_sensor",
+  "obj_cell_8": "t_sensor",
+  "obj_cell_9": "t_sensor"
+ },
+ "permanent": [
+  [
+   "p_r",
+   "obj_cell_1",
+   "obj_cell_10"
+  ],
+  [
+   "p_r",
+   "obj_cell_10",
+   "obj_cell_11"
+  ],
+  [
+   "p_r",
+   "obj_cell_11",
+   "obj_cell_10"
+  ],
+  [
+   "p_r",
+   "obj_cell_2",
+   "obj_cell_9"
+  ],
+  [
+   "p_r",
+   "obj_cell_3",
+   "obj_cell_10"
+  ],
+  [
+   "p_r",
+   "obj_cell_4",
+   "obj_cell_10"
+  ],
+  [
+   "p_r",
+   "obj_cell_5",
+   "obj_cell_11"
+  ],
+  [
+   "p_r",
+   "obj_cell_6",
+   "obj_cell_11"
+  ],
+  [
+   "p_r",
+   "obj_cell_7",
+   "obj_cell_10"
+  ],
+  [
+   "p_r",
+   "obj_cell_8",
+   "obj_cell_11"
+  ],
+  [
+   "p_r",
+   "obj_cell_9",
+   "obj_cell_11"
+  ]
+ ],
+ "predicates": {
+  "c_off": {
+   "args": [
+    "t_sensor"
+   ],
+   "kind": "fluent"
+  },
+  "c_on": {
+   "args": [
+    "t_sensor"
+   ],
+   "kind": "fluent"
+  },
+  "p_r": {
+   "args": [
+    "t_sensor",
+    "t_sensor"
+   ],
+   "kind": "permanent"
+  }
+ },
+ "rules": [
+  {
+   "body": [
+    [
+     "p_r",
+     "var_s",
+     "var_s2"
+    ]
+   ],
+   "head": [
+    "c_off",
+    "var_s"
+   ],
+   "kind": "causal",
+   "vars": {
+    "var_s": "t_sensor",
+    "var_s2": "t_sensor"
+   }
+  }
+ ],
+ "types": {
+  "t_sensor": "object"
+ }
+}

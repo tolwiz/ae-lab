@@ -1,0 +1,311 @@
+{
+ "constraints": [
+  {
+   "xor": [
+    "c_s1",
+    "c_s2",
+    "c_s3"
+   ]
+  },
+  {
+   "xor": [
+    "p_p1",
+    "p_p2",
+    "p_p3"
+   ]
+  },
+  {
+   "exists_unique": "c_in"
+  }
+ ],
+ "cost": 34,
+ "format": "ae-lab-theory/1",
+ "initial": [
+  [
+   "c_in",
+   "obj_m1",
+   "obj_c1"
+  ],
+  [
+   "c_in",
+   "obj_m2",
+   "obj_c6"
+  ],
+  [
+   "c_in",
+   "obj_m3",
+   "obj_c11"
+  ],
+  [
+   "c_s1",
+   "obj_m1"
+  ],
+  [
+   "c_s2",
+   "obj_m3"
+  ],
+  [
+   "c_s3",
+   "obj_m2"
+  ]
+ ],
+ "note": "keep-theory both: searched, templates skipped [], exhausted at this step []; upstream calls its own answer: correct",
+ "objects": {
+  "obj_c1": "t_cell",
+  "obj_c10": "t_cell",
+  "obj_c11": "t_cell",
+  "obj_c12": "t_cell",
+  "obj_c13": "t_cell",
+  "obj_c14": "t_cell",
+  "obj_c15": "t_cell",
+  "obj_c2": "t_cell",
+  "obj_c3": "t_cell",
+  "obj_c4": "t_cell",
+  "obj_c5": "t_cell",
+  "obj_c6": "t_cell",
+  "obj_c7": "t_cell",
+  "obj_c8": "t_cell",
+  "obj_c9": "t_cell",
+  "obj_m1": "t_mover",
+  "obj_m2": "t_mover",
+  "obj_m3": "t_mover"
+ },
+ "permanent": [
+  [
+   "p_p1",
+   "obj_m3"
+  ],
+  [
+   "p_p2",
+   "obj_m1"
+  ],
+  [
+   "p_p3",
+   "obj_m2"
+  ]
+ ],
+ "predicates": {
+  "c_in": {
+   "args": [
+    "t_mover",
+    "t_cell"
+   ],
+   "kind": "fluent"
+  },
+  "c_s1": {
+   "args": [
+    "t_mover"
+   ],
+   "kind": "fluent"
+  },
+  "c_s2": {
+   "args": [
+    "t_mover"
+   ],
+   "kind": "fluent"
+  },
+  "c_s3": {
+   "args": [
+    "t_mover"
+   ],
+   "kind": "fluent"
+  },
+  "p_p1": {
+   "args": [
+    "t_mover"
+   ],
+   "kind": "permanent"
+  },
+  "p_p2": {
+   "args": [
+    "t_mover"
+   ],
+   "kind": "permanent"
+  },
+  "p_p3": {
+   "args": [
+    "t_mover"
+   ],
+   "kind": "permanent"
+  }
+ },
+ "rules": [
+  {
+   "body": [
+    [
+     "p_right",
+     "var_c1",
+     "var_c2"
+    ],
+    [
+     "c_in",
+     "var_x",
+     "var_c1"
+    ],
+    [
+     "c_s2",
+     "var_x"
+    ]
+   ],
+   "head": [
+    "c_in",
+    "var_x",
+    "var_c2"
+   ],
+   "kind": "causal",
+   "vars": {
+    "var_c1": "t_cell",
+    "var_c2": "t_cell",
+    "var_x": "t_mover"
+   }
+  },
+  {
+   "body": [
+    [
+     "p_right",
+     "var_c1",
+     "var_c2"
+    ],
+    [
+     "c_s1",
+     "var_x"
+    ],
+    [
+     "c_s3",
+     "var_x"
+    ]
+   ],
+   "head": [
+    "c_in",
+    "var_x",
+    "var_c2"
+   ],
+   "kind": "causal",
+   "vars": {
+    "var_c1": "t_cell",
+    "var_c2": "t_cell",
+    "var_x": "t_mover"
+   }
+  },
+  {
+   "body": [
+    [
+     "p_right",
+     "var_c2",
+     "var_c1"
+    ],
+    [
+     "c_in",
+     "var_x",
+     "var_c1"
+    ],
+    [
+     "c_s3",
+     "var_x"
+    ]
+   ],
+   "head": [
+    "c_s2",
+    "var_x"
+   ],
+   "kind": "causal",
+   "vars": {
+    "var_c1": "t_cell",
+    "var_c2": "t_cell",
+    "var_x": "t_mover"
+   }
+  },
+  {
+   "body": [
+    [
+     "p_right",
+     "var_c1",
+     "var_c2"
+    ],
+    [
+     "p_p2",
+     "var_x"
+    ],
+    [
+     "c_in",
+     "var_x",
+     "var_c2"
+    ],
+    [
+     "c_s2",
+     "var_x"
+    ]
+   ],
+   "head": [
+    "c_s1",
+    "var_x"
+   ],
+   "kind": "causal",
+   "vars": {
+    "var_c1": "t_cell",
+    "var_c2": "t_cell",
+    "var_x": "t_mover"
+   }
+  },
+  {
+   "body": [
+    [
+     "p_p1",
+     "var_x"
+    ],
+    [
+     "c_s3",
+     "var_x"
+    ]
+   ],
+   "head": [
+    "c_s2",
+    "var_x"
+   ],
+   "kind": "causal",
+   "vars": {
+    "var_x": "t_mover"
+   }
+  },
+  {
+   "body": [
+    [
+     "p_p3",
+     "var_x"
+    ],
+    [
+     "c_s2",
+     "var_x"
+    ]
+   ],
+   "head": [
+    "c_s3",
+    "var_x"
+   ],
+   "kind": "causal",
+   "vars": {
+    "var_x": "t_mover"
+   }
+  },
+  {
+   "body": [
+    [
+     "c_s1",
+     "var_x"
+    ]
+   ],
+   "head": [
+    "c_s3",
+    "var_x"
+   ],
+   "kind": "causal",
+   "vars": {
+    "var_x": "t_mover"
+   }
+  }
+ ],
+ "types": {
+  "t_cell": "object",
+  "t_mover": "object"
+ }
+}
