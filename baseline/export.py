@@ -118,6 +118,13 @@ def export(answer_line, task):
     for o in task['objects']:
         if o not in spatial:
             raise ExportError('task object %s is not an object in the answer' % o)
+    # Objects that the engine's template adds without placing them in space (no t_object) and
+    # that are not constants of the task: the light sensors of the binding template are the only
+    # ones among the templates the baseline runs. The theory format has no place for them except
+    # as objects in space, so they are handed in as such. The judge then requires them to be
+    # united in space with the other objects, which the engine does not require of them: the
+    # judge decides whether the theory still holds.
+    added = sorted(o for o in obj_types if o not in spatial and o not in bg_consts)
 
     def ancestors(t):
         out = []
@@ -130,7 +137,7 @@ def export(answer_line, task):
         return 'object' if t == ROOT_UP else t
 
     type_of, parent = {}, {}
-    for o in spatial:
+    for o in spatial + added:
         ts = obj_types[o] - {ROOT_UP}
         leaves = [t for t in ts if not any(t in ancestors(u) for u in ts if u != t)]
         if len(leaves) > 1:
@@ -141,13 +148,12 @@ def export(answer_line, task):
         t = leaves[0]
         type_of[o] = t
         chain = [t] + ancestors(t)
+        if o in added and (ROOT_UP in chain or bg_types & set(chain)):
+            raise ExportError('object %s, outside space, has the type %s' % (o, sorted(chain)))
         for a, b in zip(chain, chain[1:]):
             parent[a] = tname(b)
         if chain[-1] != ROOT_UP:
             parent[chain[-1]] = 'object'
-    for o in obj_types:
-        if o not in spatial and o not in bg_consts:
-            raise ExportError('constant %s is not in the task background' % o)
 
     def otype(o):
         if o in type_of:
@@ -326,7 +332,7 @@ def export(answer_line, task):
     theory = {
         'format': 'ae-lab-theory/1',
         'types': {t: p for t, p in sorted(parent.items())},
-        'objects': {o: type_of[o] for o in spatial},
+        'objects': {o: type_of[o] for o in spatial + added},
         'predicates': preds,
         'constraints': constraints,
         'permanent': sorted(own_perm),
@@ -334,8 +340,14 @@ def export(answer_line, task):
         'rules': out_rules,
     }
     theory['cost'] = len(theory['initial']) + len(theory['permanent']) + sum(len(r['body']) + 1 for r in out_rules)
+    notes = []
     if written != len(out_rules):
-        theory['note'] = '%d of the %d rules of the answer repeat another one and are left out' % (written - len(out_rules), written)
+        notes.append('%d of the %d rules of the answer repeat another one and are left out' % (written - len(out_rules), written))
+    if added:
+        notes.append('%d objects that the engine does not place in space (%s) are handed in as objects in space'
+                     % (len(added), ', '.join(sorted(set(type_of[o] for o in added)))))
+    if notes:
+        theory['note'] = '; '.join(notes)
     return theory
 
 
