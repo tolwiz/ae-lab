@@ -30,11 +30,13 @@ Benchmark version 4, development seeds. The quick size has been run on all four 
 
 ## stream/quick
 
-28 tasks, 20 CPU seconds and 4096 MiB per task, development seeds. 26 steps are scored; on the other 2 the next row is not determined.
+28 tasks, 20 CPU seconds and 4096 MiB per task, development seeds. The Budget column gives the scale applied to the CPU budget and the CPU seconds per task that result. 26 steps are scored; on the other 2 the next row is not determined.
 
-| Run | Solved | Solved, Def. 12 as written | Wrong prediction | Invalid theory | Timeout | Memory | No theory | Not determined: a row that can follow | Not determined: no theory | Not determined: other | Valid, no cycle seen | CPU s | Peak memory MiB | Commit | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| baseline | 16 of 26 | 15 of 16 | 8 | 0 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 440 | 158 | `92ea089c60ce` |  |
+| Run | Budget | Solved | Solved, Def. 12 as written | Wrong prediction | Invalid theory | Timeout | Memory | No theory | Not determined: a row that can follow | Not determined: no theory | Not determined: other | Valid, no cycle seen | CPU s | Peak memory MiB | Commit | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | x1 (20 s) | 16 of 26 | 15 of 16 | 8 | 0 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 440 | 158 | `92ea089c60ce` |  |
+| learner-stream | x1 (20 s) | 9 of 26 | 9 of 9 | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 4 | 23 | `0f1adc102c07` |  |
+| learner-stream | x0.5 (10 s) | 9 of 26 | 9 of 9 | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 4 | 23 | `0f1adc102c07` |  |
 
 ## reuse/quick
 

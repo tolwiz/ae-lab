@@ -56,3 +56,4 @@ E12 to E21 and E23 to E25 do not use Evans's engine. They use an exact learner f
 | Id | Idea | Result | Why it lived or died |
 |---|---|---|---|
 | baseline | Evans's engine, unchanged, under the judge | See [SCOREBOARD.md](SCOREBOARD.md) | The reference row: every run is compared with it at the same budget |
+| learner-stream | The exact learner of E12 to E25, unchanged, on the stream track: kept from one step to the next, one of its witnesses written as a theory | Stream, quick: 9 of 26 scored steps solved (baseline 16), cumulative CPU 4.2 s (baseline 439.5 s), the same at half the budget; 28 of 28 theories valid | Died as tried: fewer steps solved than the baseline. Each cell chooses its own inputs in the learner's class, so on 19 of the 26 scored steps its cheapest explanations do not agree on the next row ([NOTES](runs/learner-stream/NOTES.md)) |

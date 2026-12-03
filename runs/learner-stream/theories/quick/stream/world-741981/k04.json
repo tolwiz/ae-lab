@@ -1,0 +1,277 @@
+{
+ "constraints": [
+  {
+   "xor": [
+    "c_on",
+    "c_off"
+   ]
+  },
+  {
+   "exists_unique": "p_in1"
+  },
+  {
+   "exists_unique": "p_in2"
+  }
+ ],
+ "cost": 39,
+ "format": "ae-lab-theory/1",
+ "initial": [
+  [
+   "c_off",
+   "obj_cell_4"
+  ],
+  [
+   "c_off",
+   "obj_cell_5"
+  ],
+  [
+   "c_on",
+   "obj_cell_1"
+  ],
+  [
+   "c_on",
+   "obj_cell_2"
+  ],
+  [
+   "c_on",
+   "obj_cell_3"
+  ]
+ ],
+ "note": "learner, criterion O0: 0 of 5 next bits agree among the cheapest explanations; extended by 1 rows; own bit",
+ "objects": {
+  "obj_cell_1": "t_cell",
+  "obj_cell_2": "t_cell",
+  "obj_cell_3": "t_cell",
+  "obj_cell_4": "t_cell",
+  "obj_cell_5": "t_cell"
+ },
+ "permanent": [
+  [
+   "p_in1",
+   "obj_cell_1",
+   "obj_cell_4"
+  ],
+  [
+   "p_in1",
+   "obj_cell_2",
+   "obj_cell_5"
+  ],
+  [
+   "p_in1",
+   "obj_cell_3",
+   "obj_cell_2"
+  ],
+  [
+   "p_in1",
+   "obj_cell_4",
+   "obj_cell_1"
+  ],
+  [
+   "p_in1",
+   "obj_cell_5",
+   "obj_cell_1"
+  ],
+  [
+   "p_in2",
+   "obj_cell_1",
+   "obj_cell_2"
+  ],
+  [
+   "p_in2",
+   "obj_cell_2",
+   "obj_cell_3"
+  ],
+  [
+   "p_in2",
+   "obj_cell_3",
+   "obj_cell_1"
+  ],
+  [
+   "p_in2",
+   "obj_cell_4",
+   "obj_cell_3"
+  ],
+  [
+   "p_in2",
+   "obj_cell_5",
+   "obj_cell_2"
+  ]
+ ],
+ "predicates": {
+  "c_off": {
+   "args": [
+    "t_cell"
+   ],
+   "kind": "fluent"
+  },
+  "c_on": {
+   "args": [
+    "t_cell"
+   ],
+   "kind": "fluent"
+  },
+  "p_in1": {
+   "args": [
+    "t_cell",
+    "t_cell"
+   ],
+   "kind": "permanent"
+  },
+  "p_in2": {
+   "args": [
+    "t_cell",
+    "t_cell"
+   ],
+   "kind": "permanent"
+  }
+ },
+ "rules": [
+  {
+   "body": [
+    [
+     "c_off",
+     "var_x"
+    ],
+    [
+     "p_in1",
+     "var_x",
+     "var_y"
+    ],
+    [
+     "c_on",
+     "var_y"
+    ],
+    [
+     "p_in2",
+     "var_x",
+     "var_z"
+    ],
+    [
+     "c_off",
+     "var_z"
+    ]
+   ],
+   "head": [
+    "c_on",
+    "var_x"
+   ],
+   "kind": "causal",
+   "vars": {
+    "var_x": "t_cell",
+    "var_y": "t_cell",
+    "var_z": "t_cell"
+   }
+  },
+  {
+   "body": [
+    [
+     "c_on",
+     "var_x"
+    ],
+    [
+     "p_in1",
+     "var_x",
+     "var_y"
+    ],
+    [
+     "c_off",
+     "var_y"
+    ],
+    [
+     "p_in2",
+     "var_x",
+     "var_z"
+    ],
+    [
+     "c_off",
+     "var_z"
+    ]
+   ],
+   "head": [
+    "c_off",
+    "var_x"
+   ],
+   "kind": "causal",
+   "vars": {
+    "var_x": "t_cell",
+    "var_y": "t_cell",
+    "var_z": "t_cell"
+   }
+  },
+  {
+   "body": [
+    [
+     "c_on",
+     "var_x"
+    ],
+    [
+     "p_in1",
+     "var_x",
+     "var_y"
+    ],
+    [
+     "c_on",
+     "var_y"
+    ],
+    [
+     "p_in2",
+     "var_x",
+     "var_z"
+    ],
+    [
+     "c_off",
+     "var_z"
+    ]
+   ],
+   "head": [
+    "c_off",
+    "var_x"
+   ],
+   "kind": "causal",
+   "vars": {
+    "var_x": "t_cell",
+    "var_y": "t_cell",
+    "var_z": "t_cell"
+   }
+  },
+  {
+   "body": [
+    [
+     "c_on",
+     "var_x"
+    ],
+    [
+     "p_in1",
+     "var_x",
+     "var_y"
+    ],
+    [
+     "c_on",
+     "var_y"
+    ],
+    [
+     "p_in2",
+     "var_x",
+     "var_z"
+    ],
+    [
+     "c_on",
+     "var_z"
+    ]
+   ],
+   "head": [
+    "c_off",
+    "var_x"
+   ],
+   "kind": "causal",
+   "vars": {
+    "var_x": "t_cell",
+    "var_y": "t_cell",
+    "var_z": "t_cell"
+   }
+  }
+ ],
+ "types": {
+  "t_cell": "object"
+ }
+}
