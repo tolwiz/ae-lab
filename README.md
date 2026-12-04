@@ -8,7 +8,7 @@ The Apperception Engine ([Evans et al., "Making sense of sensory input", 2021](h
 
 ## Findings
 
-Exploratory, on separate samples: not mutually comparable, not re-run on the benchmark. Each row links to its `prior/` folder: a short report, per-case data, digests of the non-public sources; `prior/recount.py` recomputes the totals. Rows marked *code*: `code/reproduce.sh` re-runs them.
+Exploratory, on separate samples: not mutually comparable, not re-run on the benchmark. Each row links to its `prior/` folder: a short report, per-case data, digests of non-public sources; `prior/recount.py` recomputes the totals. Rows marked *code*: `code/reproduce.sh` re-runs them.
 
 | Finding | Evidence | Limits |
 |---|---|---|
@@ -42,7 +42,7 @@ First row: Evans's engine at a pinned commit (`make baseline`), 20 to 300 CPU se
 
 ## Status
 
-[Baseline](runs/baseline/NOTES.md), single runs, quick/full: Fidelity 28/40, 31/40 (nearly all failing Def. 12 as written); Scale rung 1, 2; Stream 16/26, 25/96; Reuse targets 12/18, 75/144. Missing: held-out seeds, other systems.
+[Baseline](runs/baseline/NOTES.md), single runs, quick/full: Fidelity 28/40, 32/40 (nearly all failing Def. 12 as written); Scale rung 1, 2 (twice); Stream 16/26, 25/96; Reuse targets 12/18, 75/144. Missing: held-out seeds, other systems.
 
 ## Licence
 

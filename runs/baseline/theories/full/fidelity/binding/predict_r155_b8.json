@@ -1,0 +1,461 @@
+{
+ "constraints": [
+  {
+   "xor": [
+    "c_off",
+    "c_on"
+   ]
+  },
+  {
+   "exists_unique": "c_decay"
+  },
+  {
+   "exists_unique": "c_touch"
+  },
+  {
+   "exists_unique": "p_in_light"
+  },
+  {
+   "exists_unique": "p_in_touch"
+  }
+ ],
+ "cost": 61,
+ "format": "ae-lab-theory/1",
+ "initial": [
+  [
+   "c_decay",
+   "obj_touch_sensor_1",
+   "obj_touch_0"
+  ],
+  [
+   "c_decay",
+   "obj_touch_sensor_2",
+   "obj_touch_0"
+  ],
+  [
+   "c_off",
+   "obj_cell_1"
+  ],
+  [
+   "c_off",
+   "obj_cell_11"
+  ],
+  [
+   "c_off",
+   "obj_cell_5"
+  ],
+  [
+   "c_off",
+   "obj_cell_7"
+  ],
+  [
+   "c_on",
+   "obj_cell_10"
+  ],
+  [
+   "c_on",
+   "obj_cell_2"
+  ],
+  [
+   "c_on",
+   "obj_cell_3"
+  ],
+  [
+   "c_on",
+   "obj_cell_4"
+  ],
+  [
+   "c_on",
+   "obj_cell_6"
+  ],
+  [
+   "c_on",
+   "obj_cell_8"
+  ],
+  [
+   "c_on",
+   "obj_cell_9"
+  ]
+ ],
+ "note": "upstream calls its own answer: correct; 11 objects that the engine does not place in space (t_light_sensor) are handed in as objects in space",
+ "objects": {
+  "obj_cell_1": "t_cell",
+  "obj_cell_10": "t_cell",
+  "obj_cell_11": "t_cell",
+  "obj_cell_2": "t_cell",
+  "obj_cell_3": "t_cell",
+  "obj_cell_4": "t_cell",
+  "obj_cell_5": "t_cell",
+  "obj_cell_6": "t_cell",
+  "obj_cell_7": "t_cell",
+  "obj_cell_8": "t_cell",
+  "obj_cell_9": "t_cell",
+  "obj_light_sensor_1": "t_light_sensor",
+  "obj_light_sensor_10": "t_light_sensor",
+  "obj_light_sensor_11": "t_light_sensor",
+  "obj_light_sensor_2": "t_light_sensor",
+  "obj_light_sensor_3": "t_light_sensor",
+  "obj_light_sensor_4": "t_light_sensor",
+  "obj_light_sensor_5": "t_light_sensor",
+  "obj_light_sensor_6": "t_light_sensor",
+  "obj_light_sensor_7": "t_light_sensor",
+  "obj_light_sensor_8": "t_light_sensor",
+  "obj_light_sensor_9": "t_light_sensor",
+  "obj_touch_sensor_1": "t_touch_sensor",
+  "obj_touch_sensor_2": "t_touch_sensor"
+ },
+ "permanent": [
+  [
+   "p_in_light",
+   "obj_light_sensor_1",
+   "obj_cell_6"
+  ],
+  [
+   "p_in_light",
+   "obj_light_sensor_10",
+   "obj_cell_6"
+  ],
+  [
+   "p_in_light",
+   "obj_light_sensor_11",
+   "obj_cell_4"
+  ],
+  [
+   "p_in_light",
+   "obj_light_sensor_2",
+   "obj_cell_1"
+  ],
+  [
+   "p_in_light",
+   "obj_light_sensor_3",
+   "obj_cell_6"
+  ],
+  [
+   "p_in_light",
+   "obj_light_sensor_4",
+   "obj_cell_11"
+  ],
+  [
+   "p_in_light",
+   "obj_light_sensor_5",
+   "obj_cell_1"
+  ],
+  [
+   "p_in_light",
+   "obj_light_sensor_6",
+   "obj_cell_7"
+  ],
+  [
+   "p_in_light",
+   "obj_light_sensor_7",
+   "obj_cell_1"
+  ],
+  [
+   "p_in_light",
+   "obj_light_sensor_8",
+   "obj_cell_11"
+  ],
+  [
+   "p_in_light",
+   "obj_light_sensor_9",
+   "obj_cell_6"
+  ],
+  [
+   "p_in_touch",
+   "obj_touch_sensor_1",
+   "obj_cell_1"
+  ],
+  [
+   "p_in_touch",
+   "obj_touch_sensor_2",
+   "obj_cell_5"
+  ]
+ ],
+ "predicates": {
+  "c_decay": {
+   "args": [
+    "t_touch_sensor",
+    "t_touch"
+   ],
+   "kind": "fluent"
+  },
+  "c_off": {
+   "args": [
+    "t_cell"
+   ],
+   "kind": "fluent"
+  },
+  "c_on": {
+   "args": [
+    "t_cell"
+   ],
+   "kind": "fluent"
+  },
+  "c_touch": {
+   "args": [
+    "t_touch_sensor",
+    "t_touch"
+   ],
+   "kind": "fluent"
+  },
+  "p_in_light": {
+   "args": [
+    "t_light_sensor",
+    "t_cell"
+   ],
+   "kind": "permanent"
+  },
+  "p_in_touch": {
+   "args": [
+    "t_touch_sensor",
+    "t_cell"
+   ],
+   "kind": "permanent"
+  }
+ },
+ "rules": [
+  {
+   "body": [
+    [
+     "p_min_touch",
+     "var_l"
+    ],
+    [
+     "p_max_touch",
+     "var_l"
+    ],
+    [
+     "c_touch",
+     "var_x",
+     "var_l2"
+    ]
+   ],
+   "head": [
+    "c_decay",
+    "var_x",
+    "var_l2"
+   ],
+   "kind": "static",
+   "vars": {
+    "var_l": "t_touch",
+    "var_l2": "t_touch",
+    "var_x": "t_touch_sensor"
+   }
+  },
+  {
+   "body": [
+    [
+     "p_in_touch",
+     "var_x",
+     "var_c"
+    ],
+    [
+     "c_decay",
+     "var_x",
+     "var_l"
+    ],
+    [
+     "c_off",
+     "var_c"
+    ]
+   ],
+   "head": [
+    "c_touch",
+    "var_x",
+    "var_l"
+   ],
+   "kind": "static",
+   "vars": {
+    "var_c": "t_cell",
+    "var_l": "t_touch",
+    "var_x": "t_touch_sensor"
+   }
+  },
+  {
+   "body": [
+    [
+     "p_in_touch",
+     "var_x",
+     "var_c"
+    ],
+    [
+     "p_max_touch",
+     "var_l"
+    ],
+    [
+     "c_decay",
+     "var_x",
+     "var_l"
+    ]
+   ],
+   "head": [
+    "c_on",
+    "var_c"
+   ],
+   "kind": "static",
+   "vars": {
+    "var_c": "t_cell",
+    "var_l": "t_touch",
+    "var_x": "t_touch_sensor"
+   }
+  },
+  {
+   "body": [
+    [
+     "p_in_touch",
+     "var_x",
+     "var_c"
+    ],
+    [
+     "p_max_touch",
+     "var_l"
+    ],
+    [
+     "c_on",
+     "var_c"
+    ]
+   ],
+   "head": [
+    "c_touch",
+    "var_x",
+    "var_l"
+   ],
+   "kind": "static",
+   "vars": {
+    "var_c": "t_cell",
+    "var_l": "t_touch",
+    "var_x": "t_touch_sensor"
+   }
+  },
+  {
+   "body": [
+    [
+     "p_r",
+     "var_c2",
+     "var_c3"
+    ],
+    [
+     "p_r",
+     "var_c3",
+     "var_c"
+    ],
+    [
+     "c_off",
+     "var_c"
+    ],
+    [
+     "c_off",
+     "var_c3"
+    ]
+   ],
+   "head": [
+    "c_on",
+    "var_c"
+   ],
+   "kind": "causal",
+   "vars": {
+    "var_c": "t_cell",
+    "var_c2": "t_cell",
+    "var_c3": "t_cell"
+   }
+  },
+  {
+   "body": [
+    [
+     "p_succ",
+     "var_l",
+     "var_l2"
+    ],
+    [
+     "c_touch",
+     "var_x",
+     "var_l2"
+    ]
+   ],
+   "head": [
+    "c_decay",
+    "var_x",
+    "var_l"
+   ],
+   "kind": "causal",
+   "vars": {
+    "var_l": "t_touch",
+    "var_l2": "t_touch",
+    "var_x": "t_touch_sensor"
+   }
+  },
+  {
+   "body": [
+    [
+     "p_r",
+     "var_c2",
+     "var_c"
+    ],
+    [
+     "p_r",
+     "var_c3",
+     "var_c2"
+    ],
+    [
+     "c_on",
+     "var_c3"
+    ],
+    [
+     "c_off",
+     "var_c"
+    ],
+    [
+     "c_off",
+     "var_c2"
+    ]
+   ],
+   "head": [
+    "c_on",
+    "var_c2"
+   ],
+   "kind": "causal",
+   "vars": {
+    "var_c": "t_cell",
+    "var_c2": "t_cell",
+    "var_c3": "t_cell"
+   }
+  },
+  {
+   "body": [
+    [
+     "p_r",
+     "var_c",
+     "var_c3"
+    ],
+    [
+     "p_r",
+     "var_c2",
+     "var_c3"
+    ],
+    [
+     "c_on",
+     "var_c"
+    ],
+    [
+     "c_off",
+     "var_c3"
+    ]
+   ],
+   "head": [
+    "c_off",
+    "var_c"
+   ],
+   "kind": "causal",
+   "vars": {
+    "var_c": "t_cell",
+    "var_c2": "t_cell",
+    "var_c3": "t_cell"
+   }
+  }
+ ],
+ "types": {
+  "t_cell": "object",
+  "t_light_sensor": "object",
+  "t_touch_sensor": "object"
+ }
+}
