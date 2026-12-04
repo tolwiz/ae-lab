@@ -8,12 +8,16 @@ baseline (paired exact McNemar test, one-sided, 0.05). Gain: at least one of the
 LAB.md section 3. On Scale, Stream and Reuse a gain is either more accuracy at the same budget
 or a CPU gain. For the second the run is made again with `harness.py --budget-scale 0.5`
 (score key TRACK/SIZE@0.5); with half the budget it must reach at least the accuracy of the
-baseline at the full budget, and have more accuracy than the baseline at the same budget: the
-run `baseline-half`, the baseline's command unchanged with `--budget-scale 0.5`. Accuracy is the
-highest rung fully solved (Scale), the scored steps solved (Stream), the targets solved (Reuse);
-"at least" means at least the baseline's, "more" strictly more, and a baseline that solves
-nothing at the full budget gives no CPU gain, nor does a track that `baseline-half` has no
-score for. A track is compared only if both scores carry a valid seal, are complete, and have
+baseline at the full budget, have more accuracy than the baseline at the same budget (the run
+`baseline-half`, the baseline's command unchanged with `--budget-scale 0.5`), and a lower
+cumulative CPU than `baseline-half` over the same tasks. Accuracy is the highest rung fully
+solved (Scale), the scored steps solved (Stream), the targets solved (Reuse); "at least" means
+at least the baseline's. "More" means strictly more and, since 4 December 2026, a significant
+paired test against the baseline at the same budget: the exact two-sided McNemar test on the
+tasks the metric counts (every task on Scale, the scored steps on Stream, the targets on Reuse),
+with more tasks gained than lost and p < 0.05; with no task lost, that takes 6 gained. A
+baseline that solves nothing at the full budget gives no CPU gain, nor does a track that
+`baseline-half` has no score for. A track is compared only if both scores carry a valid seal, are complete, and have
 the same benchmark and judge digests, memory limit, seeds and tasks, and the budgets expected:
 equal, or half the baseline's full budget. Borderline tasks (runs/borderline.json) are left out
 of every comparison, and so are the stream steps that are not scored. This program only reads
@@ -39,6 +43,26 @@ def sealed(entry):
 
 
 HALF = 0.5
+ALPHA = 0.05
+
+
+def mcnemar(base, run):
+    """Exact two-sided McNemar test on paired outcomes, two dicts task -> solved.
+    Returns the tasks gained and lost by the run, and p."""
+    won = sum(1 for t in run if run[t] and not base[t])
+    lost = sum(1 for t in run if base[t] and not run[t])
+    n, k = won + lost, min(won, lost)
+    p = min(1.0, 2 * sum(comb(n, i) for i in range(k + 1)) / float(2 ** n)) if n else 1.0
+    return won, lost, p
+
+
+def paired(base_rows, run_rows, count):
+    """(significant, text): does the run solve more of the counted tasks than the baseline, by
+    the paired test? The two lists hold the same tasks (comparable() checks it)."""
+    b = {r['task']: r['correct'] for r in base_rows if count(r)}
+    m = {r['task']: r['correct'] for r in run_rows if count(r)}
+    won, lost, p = mcnemar(b, m)
+    return won > lost and p < ALPHA, '+%d -%d, p = %.3f' % (won, lost, p)
 
 
 def comparable(m, b, scale=1, base_scale=1):
@@ -129,7 +153,9 @@ def main():
                 else:
                     hr = [r for r in h['rows'] if r['task'] not in skip]
                     bhr = [r for r in bh['rows'] if r['task'] not in skip]
-        cpu_gain = 'GAIN (with half the budget, the baseline\'s accuracy at the full budget and more than the baseline\'s at half)'
+        cpu_gain = ('GAIN (with half the budget, the baseline\'s accuracy at the full budget, more than the baseline\'s at half '
+                    'with p < %g, and less CPU)' % ALPHA)
+        more_gain = 'GAIN (more accuracy, p < %g)' % ALPHA
         if track == 'fidelity':
             bs = {r['task']: r['correct'] for r in br}
             lost = sum(1 for r in mr if bs[r['task']] and not r['correct'])
@@ -141,18 +167,22 @@ def main():
                   % (sum(1 for r in mr if r['correct']), sum(1 for r in br if r['correct']), left_out, lost, won, p, 'WORSE' if worse else 'not worse'))
             rails = rails and not worse
         elif track == 'scale':
+            every = lambda r: True
             tm, tb = top_rung(mr), top_rung(br)
-            more = tm >= tb + 1
+            sig, test = paired(br, mr, every)
+            more = tm >= tb + 1 and sig
             if hr is not None:
                 th, tbh = top_rung(hr), top_rung(bhr)
-                same_at_half = tb >= 1 and th >= tb and th > tbh
-                half_note = 'with half the budget %d (baseline %d)' % (th, tbh)
+                sig_h, test_h = paired(bhr, hr, every)
+                lower = cpu(hr) < cpu(bhr)
+                same_at_half = tb >= 1 and th >= tb and th > tbh and sig_h and lower
+                half_note = 'with half the budget %d (baseline %d; %s; CPU %.1f s, baseline %.1f s)' % (th, tbh, test_h, cpu(hr), cpu(bhr))
             else:
                 same_at_half = False
             gain = more or same_at_half
-            print('scale     highest rung fully solved %d (baseline %d)%s; %s: %s'
-                  % (tm, tb, left_out, half_note,
-                     'GAIN (more accuracy)' if more else cpu_gain if same_at_half else 'no gain'))
+            print('scale     highest rung fully solved %d (baseline %d; tasks %s)%s; %s: %s'
+                  % (tm, tb, test, left_out, half_note,
+                     more_gain if more else cpu_gain if same_at_half else 'no gain'))
             if gain:
                 gains.append('scale')
         else:
@@ -160,18 +190,21 @@ def main():
             count = (lambda r: r.get('scored', True)) if track == 'stream' else (lambda r: r.get('role') == 'target')
             sm = sum(1 for r in mr if count(r) and r['correct'])
             sb = sum(1 for r in br if count(r) and r['correct'])
-            more = sm > sb
+            sig, test = paired(br, mr, count)
+            more = sm > sb and sig
             if hr is not None:
                 sh = sum(1 for r in hr if count(r) and r['correct'])
                 sbh = sum(1 for r in bhr if count(r) and r['correct'])
-                same_at_half = sb >= 1 and sh >= sb and sh > sbh
-                half_note = 'with half the budget %d (baseline %d)' % (sh, sbh)
+                sig_h, test_h = paired(bhr, hr, count)
+                lower = cpu(hr) < cpu(bhr)
+                same_at_half = sb >= 1 and sh >= sb and sh > sbh and sig_h and lower
+                half_note = 'with half the budget %d (baseline %d; %s; CPU %.1f s, baseline %.1f s)' % (sh, sbh, test_h, cpu(hr), cpu(bhr))
             else:
                 same_at_half = False
             gain = more or same_at_half
-            print('%-9s %s solved %d (baseline %d)%s; %s; cumulative CPU %.1f s (baseline %.1f s): %s'
-                  % (track, 'scored steps' if track == 'stream' else 'targets', sm, sb, left_out, half_note, cpu(mr), cpu(br),
-                     'GAIN (more accuracy)' if more else cpu_gain if same_at_half else 'no gain'))
+            print('%-9s %s solved %d (baseline %d; %s)%s; %s; cumulative CPU %.1f s (baseline %.1f s): %s'
+                  % (track, 'scored steps' if track == 'stream' else 'targets', sm, sb, test, left_out, half_note, cpu(mr), cpu(br),
+                     more_gain if more else cpu_gain if same_at_half else 'no gain'))
             if gain:
                 gains.append(track)
     print('guard rails: %s; gains: %s; promotion to confirmation: %s'
