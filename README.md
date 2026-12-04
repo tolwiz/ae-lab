@@ -23,7 +23,9 @@ Also tried: [REGISTRY.md](REGISTRY.md).
 
 ## Working hypothesis
 
-Untested: requiring the globally cheapest theory keeps the engine from being incremental and compositional.
+Starting hypothesis: requiring the globally cheapest theory keeps the engine from being incremental and compositional.
+
+The first runs point at an earlier limit. With cost optimisation switched off ([first-valid](runs/first-valid/NOTES.md)), the engine uses 34% less CPU on Stream at the full size and solves 27 of 96 scored steps against the baseline's 25 (exact McNemar p = 0.5). On 54 of the 96 steps no run returns a theory within the budget, whether it optimises cost, keeps the previous theory or skips exhausted templates ([keep-theory](runs/keep-theory/NOTES.md)). There the limit is finding any theory, not the cheapest one. Limits: one run per budget, development seeds, ECA worlds, 60 CPU seconds and 4,096 MiB per task.
 
 ## What "the same engine" means
 
@@ -38,11 +40,11 @@ The system:
 
 Version 4, frozen: Fidelity (40 of Evans's 356 prediction tasks; at the quick size a non-regression check on easy tasks), Scale (growing ECA), Stream (step by step), Reuse (shared rule). [LAB.md](LAB.md), [bench/](bench/README.md), [judge/](judge/FORMAT.md), [SCOREBOARD.md](SCOREBOARD.md).
 
-First row: Evans's engine at a pinned commit (`make baseline`), 20 to 300 CPU seconds per task. The benchmark measures what is obtained in seconds and minutes, not Evans's 4-hour evaluation. For that budget we report the prediction accuracies published in ["Evaluating the Apperception Engine"](https://arxiv.org/abs/2007.05367), not re-run here: ECA 97.3%, rhythm and music 73.3%, Seek Whence 76.7%, binding 85.0%, occlusion 90.0%.
+First row: Evans's engine at a pinned commit (`make baseline`), 20 to 300 CPU seconds and 4,096 MiB per task. The benchmark measures what is obtained in seconds and minutes, not Evans's 4-hour evaluation. For that budget we report the prediction accuracies published in ["Evaluating the Apperception Engine"](https://arxiv.org/abs/2007.05367), not re-run here: ECA 97.3%, rhythm and music 73.3%, Seek Whence 76.7%, binding 85.0%, occlusion 90.0%.
 
 ## Status
 
-[Baseline](runs/baseline/NOTES.md), single runs, quick/full: Fidelity 28/40, 32/40 (nearly all failing Def. 12 as written); Scale rung 1, 2 (twice); Stream 16/26, 25/96; Reuse targets 12/18, 75/144. Missing: held-out seeds, other systems.
+[Baseline](runs/baseline/NOTES.md), single runs, quick/full: Fidelity 28/40, 32/40; Scale rung 1, 2 (twice); Stream 16/26, 25/96; Reuse targets 12/18, 75/144. Fidelity is a regression check, not an accuracy estimate: its tasks are the 28 the engine solved in a 20-second probe and 12 it did not ([bench/README.md](bench/README.md)). Of the 32 tasks solved at the full size, 31 have a theory that satisfies spatial unity as Evans's program checks it and not Def. 12 read as directed chains ([judge/SPATIAL_UNITY.md](judge/SPATIAL_UNITY.md)). Other runs: [SCOREBOARD.md](SCOREBOARD.md); under the promotion rule none has a gain at the full size. Missing: runs on held-out seeds, other systems.
 
 ## Licence
 
