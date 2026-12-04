@@ -75,7 +75,7 @@ Benchmark version 4, development seeds. The quick size has been run on all four 
 
 | Run | Solved | Solved, Def. 12 as written | Wrong prediction | Invalid theory | Timeout | Memory | No theory | Valid, no cycle seen | CPU s | Peak memory MiB | Commit | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| baseline | 31 of 40 | 1 of 31 | 1 | 0 | 7 | 0 | 1 | 0 | 11089 | 3776 | `92ea089c60ce` |  |
+| baseline | 32 of 40 | 1 of 32 | 1 | 0 | 7 | 0 | 0 | 0 | 11092 | 3790 | `bc38797ca28b` |  |
 
 ## scale/full
 
@@ -87,11 +87,20 @@ Benchmark version 4, development seeds. The quick size has been run on all four 
 
 ## stream/full
 
-96 tasks, 60 CPU seconds and 4096 MiB per task, development seeds.
+96 tasks, 60 CPU seconds and 4096 MiB per task, development seeds. The Budget column gives the scale applied to the CPU budget and the CPU seconds per task that result.
 
-| Run | Solved | Solved, Def. 12 as written | Wrong prediction | Invalid theory | Timeout | Memory | No theory | Valid, no cycle seen | CPU s | Peak memory MiB | Commit | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| baseline | 25 of 96 | 22 of 25 | 17 | 0 | 54 | 0 | 0 | 0 | 4996 | 608 | `92ea089c60ce` |  |
+| Run | Budget | Solved | Solved, Def. 12 as written | Wrong prediction | Invalid theory | Timeout | Memory | No theory | Valid, no cycle seen | CPU s | Peak memory MiB | Commit | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | x1 (60 s) | 25 of 96 | 22 of 25 | 17 | 0 | 54 | 0 | 0 | 0 | 4996 | 608 | `92ea089c60ce` |  |
+| baseline-half | x0.5 (30 s) | 25 of 96 | 20 of 25 | 15 | 0 | 56 | 0 | 0 | 0 | 2538 | 608 | `bc38797ca28b` |  |
+| first-valid | x1 (60 s) | 27 of 96 | 23 of 27 | 15 | 0 | 54 | 0 | 0 | 0 | 3302 | 605 | `bc38797ca28b` |  |
+| first-valid | x0.5 (30 s) | 26 of 96 | 22 of 26 | 14 | 0 | 56 | 0 | 0 | 0 | 1915 | 605 | `bc38797ca28b` |  |
+| first-valid-keep | x1 (60 s) | 26 of 96 | 21 of 26 | 16 | 0 | 54 | 0 | 0 | 0 | 3040 | 604 | `bc38797ca28b` |  |
+| first-valid-keep | x0.5 (30 s) | 26 of 96 | 21 of 26 | 15 | 0 | 55 | 0 | 0 | 0 | 1645 | 605 | `bc38797ca28b` |  |
+| keep-and-skip | x1 (60 s) | 25 of 96 | 21 of 25 | 17 | 0 | 54 | 0 | 0 | 0 | 3852 | 604 | `bc38797ca28b` |  |
+| keep-and-skip | x0.5 (30 s) | 26 of 96 | 21 of 26 | 15 | 0 | 55 | 0 | 0 | 0 | 1932 | 604 | `bc38797ca28b` |  |
+| skip-templates | x1 (60 s) | 25 of 96 | 22 of 25 | 17 | 0 | 54 | 0 | 0 | 0 | 4998 | 609 | `bc38797ca28b` |  |
+| skip-templates | x0.5 (30 s) | 26 of 96 | 21 of 26 | 15 | 0 | 55 | 0 | 0 | 0 | 2540 | 607 | `bc38797ca28b` |  |
 
 ## reuse/full
 
